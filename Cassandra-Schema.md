@@ -6,9 +6,9 @@ CREATE KEYSPACE IF NOT EXISTS loki WITH replication = {'class': 'SimpleStrategy'
 ### Database Schema
 ```sql
 CREATE TABLE time_series (
-    name varchar,
-    labels varchar,    
     fingerprint bigint,
+    labels varchar,    
+    name varchar,
     PRIMARY KEY (name, labels)
 )
 WITH CLUSTERING ORDER BY (labels ASC)
