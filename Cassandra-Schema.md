@@ -24,7 +24,7 @@ CREATE TABLE samples (
     fingerprint bigint,
     value float,
     string varchar,
-    PRIMARY KEY (shardid, uuid, fingerprint)
+    PRIMARY KEY (shardid, uuid)
 ) WITH CLUSTERING ORDER BY (uuid ASC, fingerprint ASC)
     AND bloom_filter_fp_chance = 0.01
     AND caching = {'keys':'ALL', 'rows_per_partition':'NONE'}
