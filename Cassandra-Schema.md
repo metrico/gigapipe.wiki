@@ -124,3 +124,16 @@ cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FR
 
 ```
 
+OR using NOW()
+
+```
+cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FROM loki.samples WHERE shardid='20190908' AND uuid > minTimeuuid(156795001000) and uuid < NOW() and fingerprint IN (377426);
+
+ fingerprint | timestamp_ms  | string
+-------------+---------------+----------------
+      377426 | 1567949513185 | fffffaaabbbbbb
+
+(1 rows)
+
+
+```
