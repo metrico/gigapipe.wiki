@@ -94,4 +94,20 @@ cqlsh:loki> select * from time_series where name = 'side';
 
 ```
 
+SELECT DESTINCT
+
+```
+cqlsh:loki> select fingerprint from time_series;
+
+ fingerprint
+-------------
+      677544
+     3154186
+     1657813
+      377426
+     3194976
+     2829541
+
+```
+
 
