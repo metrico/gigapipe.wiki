@@ -62,13 +62,16 @@ Select:
 ```
 cqlsh:loki> select * from samples;
 
- shardid  | uuid                                 | fingerprint | string         | value
-----------+--------------------------------------+-------------+----------------+-------
- 20190908 | 0518a510-d23d-11e9-8664-b74cfc9ea5ad |      377426 | fffffaaabbbbbb |     0
- 20190908 | 051a04a0-d23d-11e9-8664-b74cfc9ea5ad |      677544 | fffffaaabbbbbb |     0
- 20190908 | 051b6430-d23d-11e9-8664-b74cfc9ea5ad |     1657813 | fffffaaabbbbbb |     0
- 20190908 | 051cc3c0-d23d-11e9-8664-b74cfc9ea5ad |     2829541 | fffffaaabbbbbb |     0
- 20190908 | 051dfc40-d23d-11e9-8664-b74cfc9ea5ad |     3194976 | fffffaaabbbbbb |     0
+ shardid    | uuid                                 | fingerprint | string         | value
+------------+--------------------------------------+-------------+----------------+-------
+ 2019-09-08 | fb37e691-d242-11e9-8664-b74cfc9ea5ad |      377426 | fffffaaabbbbbb |     0
+ 2019-09-08 | 15ddf3e1-d243-11e9-8664-b74cfc9ea5ad |      377426 | fffffaaabbbbbb |     0
+ 2019-09-08 | 15dfa191-d243-11e9-8664-b74cfc9ea5ad |      677544 | fffffaaabbbbbb |     0
+ 2019-09-08 | 15e14f41-d243-11e9-8664-b74cfc9ea5ad |     1657813 | fffffaaabbbbbb |     0
+ 2019-09-08 | 15e287c1-d243-11e9-8664-b74cfc9ea5ad |     2829541 | fffffaaabbbbbb |     0
+ 2019-09-08 | 16a11cd1-d243-11e9-8664-b74cfc9ea5ad |     3194976 | fffffaaabbbbbb |     0
+
+
 
 
 cqlsh:loki> select * from time_series where name = 'side';
