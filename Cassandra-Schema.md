@@ -1,5 +1,7 @@
-
+### Loki Keyspace
+```
 CREATE KEYSPACE IF NOT EXISTS loki WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '1'}  AND durable_writes = true;
+```
 
 ### Database Schema
 ```sql
