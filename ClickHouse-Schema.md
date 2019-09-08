@@ -1,4 +1,5 @@
-Database Schema
+# Clickhouse Loki
+## Database Schema
 ```
 CREATE TABLE time_series (
     date Date,
