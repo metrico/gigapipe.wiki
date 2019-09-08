@@ -112,4 +112,15 @@ cqlsh:loki> select fingerprint from time_series;
 
 ```
 
+SELECT from samples
+
+```
+cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FROM loki.samples WHERE shardid='20190908' AND uuid > minTimeuuid(156795001000) and uuid < maxTimeuuid(1567950210000) and fingerprint IN (377426);
+
+ fingerprint | timestamp_ms  | string
+-------------+---------------+----------------
+      377426 | 1567949513185 | fffffaaabbbbbb
+
+
+```
 
