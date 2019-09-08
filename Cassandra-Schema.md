@@ -19,7 +19,7 @@ WITH CLUSTERING ORDER BY (labels ASC)
         AND compaction = {'compaction_window_size': '120','compaction_window_unit': 'MINUTES', 'class': 'org.apache.cassandra.db.compaction.TimeWindowCompactionStrategy' };
 
 CREATE TABLE samples (
-    shardid varchar,    
+    shardid date,    
     uuid timeuuid,
     fingerprint bigint,
     value float,
@@ -48,11 +48,11 @@ insert into time_series(name, labels, fingerprint) VALUES ('side','{"__name__":"
 insert into time_series(name, labels, fingerprint) VALUES ('side','{"__name__":"side","foo":ar"","UPJPsQliJgQX0wmM":"qlBskt3zZhkBIewq"}',3194976);
 
 
-insert into samples(shardid, uuid, fingerprint, string, value) VALUES ('20190908', now(), 377426, 'fffffaaabbbbbb',0);
-insert into samples(shardid, uuid, fingerprint, string, value) VALUES ('20190908', now(), 677544, 'fffffaaabbbbbb',0);
-insert into samples(shardid, uuid, fingerprint, string, value) VALUES ('20190908', now(), 1657813, 'fffffaaabbbbbb',0);
-insert into samples(shardid, uuid, fingerprint, string, value) VALUES ('20190908', now(), 2829541, 'fffffaaabbbbbb',0);
-insert into samples(shardid, uuid, fingerprint, string, value) VALUES ('20190908', now(), 3194976, 'fffffaaabbbbbb',0);
+insert into samples(shardid, uuid, fingerprint, string, value) VALUES (toDate(NOW()), now(), 377426, 'fffffaaabbbbbb',0);
+insert into samples(shardid, uuid, fingerprint, string, value) VALUES (toDate(NOW()), now(), 677544, 'fffffaaabbbbbb',0);
+insert into samples(shardid, uuid, fingerprint, string, value) VALUES (toDate(NOW()), now(), 1657813, 'fffffaaabbbbbb',0);
+insert into samples(shardid, uuid, fingerprint, string, value) VALUES (toDate(NOW()), now(), 2829541, 'fffffaaabbbbbb',0);
+insert into samples(shardid, uuid, fingerprint, string, value) VALUES (toDate(NOW()), now(), 3194976, 'fffffaaabbbbbb',0);
 
 
 ```
@@ -106,7 +106,7 @@ cqlsh:loki> select fingerprint from time_series;
 SELECT from samples
 
 ```
-cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FROM loki.samples WHERE shardid='20190908' AND uuid > minTimeuuid(156795001000) and uuid < maxTimeuuid(1567950210000) and fingerprint IN (377426);
+cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FROM loki.samples WHERE shardid='2019-09-08' AND uuid > minTimeuuid(156795001000) and uuid < maxTimeuuid(1567950210000) and fingerprint IN (377426);
 
  fingerprint | timestamp_ms  | string
 -------------+---------------+----------------
@@ -118,7 +118,7 @@ cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FR
 OR using NOW()
 
 ```
-cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FROM loki.samples WHERE shardid='20190908' AND uuid > minTimeuuid(156795001000) and uuid < NOW() and fingerprint IN (377426);
+cqlsh:loki> SELECT fingerprint, toUnixTimestamp(uuid) as timestamp_ms, string FROM loki.samples WHERE shardid='2019-09-08' AND uuid > minTimeuuid(156795001000) and uuid < NOW() and fingerprint IN (377426);
 
  fingerprint | timestamp_ms  | string
 -------------+---------------+----------------
