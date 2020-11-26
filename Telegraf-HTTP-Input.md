@@ -15,7 +15,7 @@ The following query defaults to the cloki metrics and automatically uses fingerp
 ```
 sum by (cpu) (rate(value[60]))
 ```
-![image](https://user-images.githubusercontent.com/1423657/100233935-aba85600-2f2a-11eb-94db-312069296e16.png)
+<img src="https://user-images.githubusercontent.com/1423657/100233935-aba85600-2f2a-11eb-94db-312069296e16.png" width=800>
 
 
 The following ` | ts` pipe is available to parse regular tag values to fingerprint statistics:
@@ -23,5 +23,5 @@ The following ` | ts` pipe is available to parse regular tag values to fingerpri
 {cpu="cpu0"} | ts
 ```
 
-![ezgif com-gif-maker (1)](https://user-images.githubusercontent.com/1423657/99987967-5d237c00-2db1-11eb-998c-04ec6deae971.gif)
+<img src="https://user-images.githubusercontent.com/1423657/99987967-5d237c00-2db1-11eb-998c-04ec6deae971.gif" width=800>
 
