@@ -2,7 +2,13 @@
 
 cLoki provides a simplified query model for generating metrics and tags dynamically out of clickhouse tables.
 
+Grafana handles cLoki endpoints as native loki datasources, requiring no additional plugins to access data.
+
+
 ###### Query Options
+The `clickhouse` cLoki macro accepts the following parameters:
+
+
 | parameter  | description  |
 |---|---|
 |db       | clickhouse database name  |
@@ -13,6 +19,8 @@ cLoki provides a simplified query model for generating metrics and tags dynamica
 |interval | interval in seconds (optional) |
 
 #### Example
+In this example, we'll query database **my_database* and table **my_table** to extract the average value of column **mos** as metric, and **source_ip** as one of many possible grouping tags. We can optionally specify a `WHERE` clause and specify the interval for our response resolution.  
+
 <pre>
 clickhouse({ 
   db="<b>my_database</b>", 
@@ -25,6 +33,8 @@ clickhouse({
 </pre>
 
 ##### Clickhouse Query
+The cloki subset query is translated into a native clickhouse query using the relative parameters and time boundaries.
+
 <pre>
 SELECT <b>source_ip</b>, groupArray((t, c)) AS groupArr 
 FROM (
@@ -36,6 +46,7 @@ FROM (
 GROUP BY source_ip ORDER BY source_ip
 </pre>
 
+The results are formatted emulating the loki matrix format for tagged timeseries:
 
 ![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
 
