@@ -1,8 +1,11 @@
+<img src="https://user-images.githubusercontent.com/1423657/99822833-f9504780-2b53-11eb-8b28-99484eab6157.png" width=200 />
+
 ## ClickHouse Metrics
 
 cLoki provides a simplified query model for generating metrics and tags dynamically out of clickhouse tables.
 
-Grafana handles cLoki endpoints as native loki datasources, requiring no additional plugins to access data.
+This approach requires no preparation and poses no discrimination as of how data is inserted into clickhouse.
+Since Grafana handles cLoki endpoints as native loki datasources, no additional plugins are required to access data.
 
 
 ###### Query Options
