@@ -22,7 +22,7 @@ The `clickhouse` cLoki macro accepts the following parameters:
 |interval | interval in seconds (optional) |
 
 #### Example
-In this example, we'll query database **my_database* and table **my_table** to extract the average value of column **mos** as metric, and **source_ip** as one of many possible grouping tags. We can optionally specify a `WHERE` clause and specify the interval for our response resolution.  
+In this example, we'll query database **my_database** and table **my_table** to extract the average value of column **mos** as metric, and **source_ip** as one of many possible grouping tags. We can optionally specify a `WHERE` clause and specify the interval for our response resolution.  
 
 <pre>
 clickhouse({ 
