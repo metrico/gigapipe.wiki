@@ -19,22 +19,23 @@ clickhouse({
   table="<b>my_table</b>", 
   tag="<b>source_ip</b>", 
   metric="<b>avg(mos)</b>", 
-  where="mos > 0", 
-  interval="60" 
+  where="<b>mos > 0</b>", 
+  interval="<b>60</b>" 
 })
 </pre>
 
 ##### Clickhouse Query
-```
-SELECT source_ip, groupArray((t, c)) AS groupArr 
+<pre>
+SELECT <b>source_ip</b>, groupArray((t, c)) AS groupArr 
 FROM (
-  SELECT (intDiv(toUInt32(record_datetime), 60) * 60) * 1000 AS t, source_ip, avg(mos) c 
-  FROM my_database.my_table 
-  PREWHERE record_datetime BETWEEN 1610533076 AND 1610536677 AND mos > 0 
+  SELECT (intDiv(toUInt32(record_datetime), <b>60</b>) * 60) * 1000 AS t, <b>source_ip, avg(mos)</b> c 
+  FROM <b>my_database.my_table</b> 
+  PREWHERE record_datetime BETWEEN 1610533076 AND 1610536677 AND <b>mos > 0</b> 
   GROUP BY t, source_ip ORDER BY t, source_ip
 ) 
 GROUP BY source_ip ORDER BY source_ip
-```
+</pre>
+
 
 ![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
 
