@@ -17,10 +17,10 @@ The `clickhouse` cLoki macro accepts the following parameters:
 |---|---|
 |db       | clickhouse database name  |
 |table    | clickhouse table name |
-|tag      | column(s) for tags, comma separated | 
+|tag      | column*(s)* for tags, comma separated | 
 |metric   | function for metric values |
-|where    | where condition (optional) |
-|interval | interval in seconds (optional) |
+|where    | where condition *(optional)* |
+|interval | interval in seconds *(optional)* |
 
 #### Example
 In this example, we'll query database **my_database** and table **my_table** to extract the average value of column **mos** as metric, and **source_ip** as one of many possible grouping tags. We can optionally specify a `WHERE` clause and specify the interval for our response resolution.  
