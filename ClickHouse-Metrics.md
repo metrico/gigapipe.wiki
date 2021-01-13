@@ -12,9 +12,18 @@ cLoki provides a simplified query model for querying any data in clickhouse to g
 |where    | where condition (optional) |
 |interval | interval in seconds (optional) |
 
-![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
-
 #### Example
 <pre>
-clickhouse({ db="<b>my_database</b>", table="<b>my_table</b>", tag="<b>source_ip</b>", metric="<b>avg(mos)</b>", where="mos > 0", interval="60" })
+clickhouse({ 
+  db="<b>my_database</b>", 
+  table="<b>my_table</b>", 
+  tag="<b>source_ip</b>", 
+  metric="<b>avg(mos)</b>", 
+  where="mos > 0", 
+  interval="60" 
+})
 </pre>
+
+![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
+
+
