@@ -1,6 +1,6 @@
 ## ClickHouse Metrics
 
-cLoki provides a simplified query model for querying any data in clickhouse, generating metrics and tags dynamically.
+cLoki provides a simplified query model for generating metrics and tags dynamically out of clickhouse tables.
 
 ###### Query Options
 | parameter  | description  |
