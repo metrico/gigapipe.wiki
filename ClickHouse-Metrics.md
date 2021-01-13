@@ -24,6 +24,18 @@ clickhouse({
 })
 </pre>
 
+##### Clickhouse Query
+```
+SELECT source_ip, groupArray((t, c)) AS groupArr 
+FROM (
+  SELECT (intDiv(toUInt32(record_datetime), 60) * 60) * 1000 AS t, source_ip, avg(mos) c 
+  FROM my_database.my_table 
+  PREWHERE record_datetime BETWEEN 1610533076 AND 1610536677 AND mos > 0 
+  GROUP BY t, source_ip ORDER BY t, source_ip
+) 
+GROUP BY source_ip ORDER BY source_ip
+```
+
 ![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
 
 
