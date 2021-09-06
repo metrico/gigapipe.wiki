@@ -24,7 +24,7 @@ Check the status of your service
 pm2 status cloki
 ```
 
-Save your service and enable it for startup
+No errors? Great! Save your service and enable it for startup
 ```
 pm2 save
 pm2 startup
