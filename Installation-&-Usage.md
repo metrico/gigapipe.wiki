@@ -3,11 +3,12 @@
 ## Installation
 This wiki page will help new users install and activate their clickhouse-powered `cLoki` as a service
 
-### Requirements
+### READY
+The following requirements must be in place before proceeding:
 - `clickhouse-server` server w/ authentication
 - `nodejs` 12.x or 14.x w/ `npm` installed
 
-### Procedure
+### SET
 Install `cloki` and `pm2` using `npm`
 ```
 # sudo npm install -g cloki pm2
@@ -29,7 +30,7 @@ pm2 save
 pm2 startup
 ```
 
-### That's all!
+### GO
 Your `cloki` instance should now be running, ready to write/read logs or access any clickhouse table for metrics
 
 - Connect to Grafana using the Loki Datasource
