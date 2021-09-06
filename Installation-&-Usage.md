@@ -1,0 +1,38 @@
+# cLoki
+
+## Installation
+This wiki page will help new users install and activate their clickhouse-powered `cLoki` as a service
+
+### Requirements
+- `clickhouse-server` server w/ Authentication
+- `nodejs` 12.x or 14.x w/ `npm` installed
+
+### Procedure
+Install `cloki` and `pm2` using `npm`
+```
+# sudo npm install -g cloki pm2
+```
+
+Start `cloki` connected to your `clickhouse-server` instance details *(ip/hostname and authentication)*
+```
+CLICKHOUSE_SERVER="localhost" CLICKHOUSE_AUTH="default:password" pm2 start cloki --name "cloki"
+```
+
+Check the status of your service
+```
+pm2 status cloki
+```
+
+Save your service and enable it for startup
+```
+pm2 save
+pm2 startup
+```
+
+### That's all!
+Your `cloki` instance should now be running, ready to write/read logs or access any clickhouse table for metrics
+
+- Connect to Grafana using the Loki Datasource
+- Insert logs using [pastash](https://github.com/sipcapture/paStash/wiki/Example:-Loki)
+- Generate [Timeseries from any table](https://github.com/lmangani/cLoki#timeseries)
+
