@@ -4,7 +4,7 @@
 This wiki page will help new users install and activate their clickhouse-powered `cLoki` as a service
 
 ### Requirements
-- `clickhouse-server` server w/ Authentication
+- `clickhouse-server` server w/ authentication
 - `nodejs` 12.x or 14.x w/ `npm` installed
 
 ### Procedure
@@ -13,7 +13,7 @@ Install `cloki` and `pm2` using `npm`
 # sudo npm install -g cloki pm2
 ```
 
-Start `cloki` connected to your `clickhouse-server` instance details *(ip/hostname and authentication)*
+Start `cloki` with `pm2` and connect using your `clickhouse-server` instance details *(ip/hostname and authentication)*
 ```
 CLICKHOUSE_SERVER="localhost" CLICKHOUSE_AUTH="default:password" pm2 start cloki --name "cloki"
 ```
