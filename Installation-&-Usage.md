@@ -16,7 +16,7 @@ Install `cloki` and `pm2` using `npm`
 
 Start `cloki` with `pm2` and connect using your `clickhouse-server` instance details *(ip/hostname and authentication)*
 ```
-ENV_CLICKHOUSE_SERVER="localhost" ENV_CLICKHOUSE_AUTH="default:password" cd $(dirname $(readlink -f `which cloki`)) && pm2 start cloki --name "cloki"
+cd $(dirname $(readlink -f `which cloki`)) && ENV_CLICKHOUSE_SERVER="localhost" ENV_CLICKHOUSE_AUTH="default:password"  pm2 start cloki --name "cloki"
 ```
 
 Check the status of your service
