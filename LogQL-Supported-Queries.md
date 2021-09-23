@@ -13,14 +13,14 @@ There are two types of LogQL queries:
 All LogQL queries contain a _log stream selector_.
 
 #### Log Stream Selector
-The stream selector determines which log streams to include in a query’s results. The stream selector is specified by one or more comma-separated key-value pairs. Each key is a log label and each value is that label’s value. Curly braces delimit the stream selector.
+The stream selector determines which log streams to include in a query’s results. The stream selector is specified by one or more comma-separated key-value pairs. Each key is a log label and each value is that label’s value.
 
 Consider this stream selector:
 ```
 {app="mysql",name="mysql-backup"}
 ```
 
-All log streams that have both a `label of app whose value is `mysql` and a label of name whose value is `mysql-backup` will be included in the query results. A stream may contain other pairs of labels and values, but only the specified pairs within the stream selector are used to determine which streams will be included within the query results.
+All log streams that have both a _label_ of `app` whose value is `mysql` and a _label_ of `name` whose value is `mysql-backup` will be included in the query results. A stream may contain other pairs of labels and values, but only the specified pairs within the stream selector are used to determine which streams will be included within the query results.
 
 The `=` operator after the label name is a label matching operator. The following label matching operators are supported:
 
