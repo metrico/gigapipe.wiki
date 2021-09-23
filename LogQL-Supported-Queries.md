@@ -1,18 +1,65 @@
-## LogQL: Log Query Language
+# LogQL: Log Query Language
 
 LogQL is Loki's PromQL-inspired query language. cLoki supports many query types and will continue to introduce more and more.
 To see Loki's capabilities (aka what cLoki will work to achieve) go to [Grafana's LogQL Page](https://grafana.com/docs/loki/latest/logql/)
 
+There are two types of LogQL queries:
+
+- Log queries return the contents of log lines.
+- Metric queries extend log queries to calculate values based on query results.
+
 ### Log Queries
 
-Current functionality is found below, 'missing' functionality is found in the [Roadmap](https://github.com/lmangani/cLoki/wiki/_new#missing-features-roadmap).
+All LogQL queries contain a _log stream selector_.
 
-#### Line Filter Expressions
+#### Log Stream Selector
+The stream selector determines which log streams to include in a query’s results. The stream selector is specified by one or more comma-separated key-value pairs. Each key is a log label and each value is that label’s value. Curly braces delimit the stream selector.
+
+Consider this stream selector:
+```
+{app="mysql",name="mysql-backup"}
+```
+
+All log streams that have both a `label of app whose value is `mysql` and a label of name whose value is `mysql-backup` will be included in the query results. A stream may contain other pairs of labels and values, but only the specified pairs within the stream selector are used to determine which streams will be included within the query results.
+
+The `=` operator after the label name is a label matching operator. The following label matching operators are supported:
+
+* **|=**: Label contains string 
+* **!=**: Label does not contain string
+* **|~**: Label contains a match to the regular expression
+* **!~**: Label does not contain a match to the regular expression
+
+-------------
+
+#### Log Filter Expressions
+A log pipeline can be appended to a log stream selector to further process and filter log streams. It usually is composed of one or multiple expressions, each expressions is executed in sequence for each log line.
+
+A log pipeline can be composed of:
+
+* Line Filter Expression
+* Parser Expression
+* Label Filter Expression
+* Line Format Expression
+* Labels Format Expression
+* Unwrap Expression. _only used within metric queries._
+
+##### Line Filter Expressions
+The line filter expressions are used to filter the contents of returned logs, discarding those lines that do not match the case sensitive expression.
+
+The following filter operators are supported:
 
 * **|=**: Log line contains string 
 * **!=**: Log line does not contain string
 * **|~**: Log line contains a match to the regular expression
 * **!~**: Log line does not contain a match to the regular expression
+
+##### Line filter expression examples:
+
+A complete query using this example:
+
+{job="mysql"} |= "error"
+
+--------------------
 
 ### Metrics Queries
 
@@ -29,7 +76,7 @@ Current functionality is found below, 'missing' functionality is found in the [R
 
 * sum(count_over_time({label=value}[range])) by (label)
 
-#### Log Pipeline 
+#### Log Pipeline (WIP)
 
 * **| json**: support for JSON output is working
 
