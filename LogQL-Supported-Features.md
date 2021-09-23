@@ -37,7 +37,7 @@ A log pipeline can be appended to a log stream selector to further process and f
 A log pipeline can be composed of:
 
 * _[Line Filter Expression](#line-filter-expressions)_
-* _Parser Expression_
+* _[Parser Expression](#parser_expression)_
 * _Label Filter Expression_
 * _Line Format Expression_
 * _Labels Format Expression_
