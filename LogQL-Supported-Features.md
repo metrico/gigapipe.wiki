@@ -1,7 +1,7 @@
 # LogQL: Log Query Language
 
-LogQL is Loki's PromQL-inspired query language. cLoki supports many query types and will continue to introduce more and more.
-To see Loki's capabilities (aka what cLoki will work to achieve) go to [Grafana's LogQL Page](https://grafana.com/docs/loki/latest/logql/)
+[LogQL](https://grafana.com/docs/loki/latest/logql/) is a PromQL-inspired query language implemented by Loki.
+cLoki implementes a growing range of compatible features based on clickhouse queries
 
 There are two types of LogQL queries:
 
