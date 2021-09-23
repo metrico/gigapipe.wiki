@@ -36,12 +36,12 @@ A log pipeline can be appended to a log stream selector to further process and f
 
 A log pipeline can be composed of:
 
-* Line Filter Expression
-* Parser Expression
-* Label Filter Expression
-* Line Format Expression
-* Labels Format Expression
-* Unwrap Expression. _only used within metric queries._
+* _Line Filter Expression_
+* _Parser Expression_
+* _Label Filter Expression_
+* _Line Format Expression_
+* _Labels Format Expression_
+* _Unwrap Expression (metrics)_
 
 ##### Line Filter Expressions
 The line filter expressions are used to filter the contents of returned logs, discarding those lines that do not match the case sensitive expression.
