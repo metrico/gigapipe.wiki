@@ -36,14 +36,14 @@ A log pipeline can be appended to a log stream selector to further process and f
 
 A log pipeline can be composed of:
 
-* _Line Filter Expression_
+* _[Line Filter Expression](#line-filter-expressions)_
 * _Parser Expression_
 * _Label Filter Expression_
 * _Line Format Expression_
 * _Labels Format Expression_
 * _Unwrap Expression (metrics)_
 
-##### Line Filter Expressions
+#### Line Filter Expressions
 The line filter expressions are used to filter the contents of returned logs, discarding those lines that do not match the case sensitive expression.
 
 The following filter operators are supported:
@@ -58,6 +58,25 @@ The following filter operators are supported:
 A complete query using this example:
 
 {job="mysql"} |= "error"
+
+--------------------
+
+#### Parser Expression
+Parser expression can parse and extract labels from the log content. Those extracted labels can then be used for filtering using label filter expressions or for metric aggregations.
+
+##### json
+The json parser operates in two modes:
+
+* without parameters:
+  * Adding `| json` to your pipeline will extract all json properties as labels if the log line is a valid json document. Nested properties are flattened into label keys using the _ separator.
+  * ```{job="0.6611336793589486_json"} | json```
+
+* with parameters:
+  * Using `| json label="expression"` in your pipeline will extract only the specified json fields to labels. 
+  * ```{job="0.6611336793589486_json"} | | json my_label="somekey"```
+
+
+
 
 --------------------
 
@@ -79,6 +98,10 @@ A complete query using this example:
 #### Log Pipeline (WIP)
 
 * **| json**: support for JSON output is working
+
+```
+sum_over_time({test_id="0.6611336793589486_json"} | json lbl_int1="str_id"| unwrap lbl_int1 [5s]) by (test_id)
+```
 
 
 <!--
