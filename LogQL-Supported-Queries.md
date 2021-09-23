@@ -34,6 +34,7 @@ Current functionality is found below, 'missing' functionality is found in the [R
 * **| json**: support for JSON output is working
 
 
+<!--
 ### Missing Features (Roadmap)
 
 * Parser Expressions
@@ -43,4 +44,4 @@ Current functionality is found below, 'missing' functionality is found in the [R
 * Multiple Filtering
 * Multiple parsers [chaining]
 
-
+-->
