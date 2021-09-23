@@ -56,8 +56,9 @@ The following filter operators are supported:
 ##### Line filter expression examples:
 
 A complete query using this example:
-
+```
 {job="mysql"} |= "error"
+```
 
 --------------------
 
@@ -77,6 +78,16 @@ The json parser operates in two modes:
 
 --------------------
 #### Label Filter Expression
+Label filter expression allows filtering log line using their original and extracted labels. It can contain multiple predicates.
+
+A predicate contains a *label identifier*, an *operation* and a *value* to compare the label with.
+
+Label filters work like label matchers and use the same operations (`=`,`!=`,`=~`,`!~`).
+
+```
+{job="0.6611336793589486_json"} | json | my_field="VALUE"
+```
+
 --------------------
 #### Line Format Expression
 --------------------
@@ -100,7 +111,29 @@ A log range aggregation is a query followed by a duration. A function is applied
 * **absent_over_time(log-range)**: returns an empty vector if the range vector passed to it has any     elements and a 1-element vector with the value 1 if the range vector passed to it has no elements. (absent_over_time is useful for alerting on when no time series and logs stream exist for label combination for a certain amount of time.)
 
 #### Aggregation operators
+Like PromQL, LogQL supports a subset of built-in aggregation operators that can be used to aggregate the element of a single vector, resulting in a new vector of fewer elements but with aggregated values:
+
+* `sum`: Calculate sum over labels
+* `min`: Select minimum over labels
+* `max`: Select maximum over labels
+* `avg`: Calculate the average over labels
+
+Note any [clickhouse aggregate function](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/reference/) can be used within cLoki.
+
+The aggregation operators can either be used to aggregate over all label values or a set of distinct label values by including a without or a by clause:
+
+```<aggr-op>([parameter,] <vector expression>) [without|by (<label list>)]```
+
+Example: 
 
 * sum(count_over_time({label=value}[range])) by (label)
 
 #### Unwrapped Range Aggregations
+
+
+--------------
+
+## Log Queries Examples
+
+
+
