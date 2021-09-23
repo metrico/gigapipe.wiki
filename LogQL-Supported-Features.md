@@ -73,7 +73,7 @@ The json parser operates in two modes:
 
 * with parameters:
   * Using `| json label="expression"` in your pipeline will extract only the specified json fields to labels. 
-  * ```{job="0.6611336793589486_json"} | json my_field="somevalue"```
+  * ```{job="0.6611336793589486_json"} | json my_field="json_field"```
 
 --------------------
 #### Label Filter Expression
