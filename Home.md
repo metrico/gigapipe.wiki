@@ -7,12 +7,12 @@
 
 ### like Loki, but for Clickhouse.
 
-## Documentation
+### Documentation
 
 * [ Installation & Usage ](https://github.com/lmangani/cLoki/wiki/Installation-&-Usage)
 * [ Supported Queries ](https://github.com/lmangani/cLoki/wiki/LogQL-Supported-Queries)
 
-### Advanced
+### Advanced Topics
 
 * [ Clickhouse Schema ](https://github.com/lmangani/cLoki/wiki/ClickHouse-Schema)
 * [ Clickhouse Table Queries ](https://github.com/lmangani/cLoki/wiki/ClickHouse-Metrics)
