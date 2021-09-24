@@ -10,7 +10,7 @@ The following requirements must be in place before proceeding:
 
 ### SET
 Install `cloki` and `pm2` using `npm`
-```
+```bash
 # sudo npm install -g cloki pm2
 ```
 
@@ -23,13 +23,13 @@ cd $(dirname $(readlink -f `which cloki`)) \
 
 Check the status of your service
 ```bash
-pm2 status cloki
+# pm2 status cloki
 ```
 
 No errors? Great! Save your service and enable it for startup
 ```bash
-pm2 save
-pm2 startup
+# pm2 save
+# pm2 startup
 ```
 
 ### GO
