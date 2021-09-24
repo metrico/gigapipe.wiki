@@ -1,0 +1,80 @@
+## Log Stream Selector
+`{label_1 = "value1", label2 =~ ".+value[2-3]"}`
+
+* [x] `=`: exactly equal
+* [x] `!=`: not equal
+* [x] `=~`: regex matches
+* [x] `!~`: regex does not match
+
+NOTE! `label !~ ".+"` shows nothing instead of all the logs without `label`. All the compared "fingerprints" are checked against having the searching label.
+
+## Line Filter Expression
+`{label1="1"} |= "ERROR"`
+
+* [x] `|=`: Log line contains string
+* [x] `!=`: Log line does not contain string
+* [x] `|~`: Log line contains a match to the regular expression
+* [x] `!~`: Log line does not contain a match to the regular expression
+
+## Label Filter Expression
+### String filters
+* [x] `=`: exactly equal
+* [x] `!=`: not equal
+* [x] `=~`: regex matches
+* [x] `!~`: regex does not match
+
+### Number and duration filters are unsupported
+### `OR` and `,` expressions are unsupported
+
+## Parser Expression
+
+`{label1="val1"} |json `
+
+* [x] json with parameters
+* [x] json without parameters
+* [ ] logfmt
+* [ ] pattern
+* [ ] regexp
+* [ ] unpack
+
+## Log Range Aggregations
+
+`rate({label1="val1"} [1m])`
+
+* [x] rate(log-range)
+* [x] count_over_time(log-range)
+* [x] bytes_rate(log-range)
+* [x] bytes_over_time(log-range)
+* [x] absent_over_time(log-range)
+
+## Aggregation operators
+
+`sum(rate({label1="val1"} [1m])) by (label2)`
+
+* [x] sum: Calculate sum over labels
+* [x] min: Select minimum over labels
+* [x] max: Select maximum over labels
+* [x] avg: Calculate the average over labels
+* [x] stddev: Calculate the population standard deviation over labels
+* [x] stdvar: Calculate the population standard variance over labels
+* [x] count: Count number of elements in the vector
+* [ ] bottomk: Select smallest k elements by sample value
+* [ ] topk: Select largest k elements by sample value
+
+## Unwrap Expression. 
+
+`rate({label1="val1"}|unwrap int_valued_label [1s]) by (another_label)`
+
+Supported functions
+* [x] rate(unwrapped-range): calculates per second rate of all values in the specified interval.
+* [x] sum_over_time(unwrapped-range): the sum of all values in the specified interval.
+* [x] avg_over_time(unwrapped-range): the average value of all points in the specified interval.
+* [x] max_over_time(unwrapped-range): the maximum value of all points in the specified interval.
+* [x] min_over_time(unwrapped-range): the minimum value of all points in the specified interval
+* [x] first_over_time(unwrapped-range): the first value of all points in the specified interval
+* [x] last_over_time(unwrapped-range): the last value of all points in the specified interval
+
+NOTE! Aggregation operators over unwrapped expressions are not supported.
+
+## Line Format Expression is unsupported
+## Labels Format Expression is unsupported
