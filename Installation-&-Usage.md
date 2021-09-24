@@ -17,7 +17,7 @@ sudo npm install -g cloki pm2
 Start `cloki` with `pm2` and connect using your `clickhouse-server` instance details *(ip/hostname and authentication)*
 ```bash
 cd $(dirname $(readlink -f `which cloki`)) \
-  && CLICKHOUSE_SERVER="localhost" CLICKHOUSE_AUTH="default:password" \
+  && CLICKHOUSE_SERVER="localhost" CLICKHOUSE_AUTH="default:password" CLICKHOUSE_DB="cloki" \
   pm2 start cloki --name "cloki"
 ```
 
