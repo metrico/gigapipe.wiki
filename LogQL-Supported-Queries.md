@@ -76,5 +76,5 @@ Supported functions
 
 NOTE! Aggregation operators over unwrapped expressions are not supported.
 
-## Line Format Expression is unsupported
-## Labels Format Expression is unsupported
+## Line Format Expression is upcoming
+## Labels Format Expression is upcoming
