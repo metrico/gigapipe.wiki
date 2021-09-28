@@ -76,5 +76,8 @@ Supported functions
 
 NOTE! Aggregation operators over unwrapped expressions are not supported.
 
-## Line Format Expression is upcoming
+## Line Format Expression _(handlebars)_
+
+`{label1="val1"} | json | line_format "{{int_valued_label}}"`
+
 ## Labels Format Expression is upcoming
