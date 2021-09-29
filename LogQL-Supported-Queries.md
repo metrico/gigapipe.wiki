@@ -79,6 +79,7 @@ NOTE! Aggregation operators over unwrapped expressions are not supported.
 ## Line Format Expression _(handlebars)_
 
 `{label1="val1"} | json | line_format "{{int_valued_label}}"`
+
 `{label1="val1"} | json | line_format "{{int_val}} / 2 = {{ divide int_val 2}}"`
 
 ## Labels Format Expression is upcoming
