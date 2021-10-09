@@ -56,4 +56,17 @@ The results are formatted emulating the loki matrix format for tagged timeseries
 
 ![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
 
+#### Timeseries
+Convert columns to tagged timeseries using the emulated loki 2.0 query format
+```
+<aggr-op> by (<labels,>) (<function>(<metric>[range_in_seconds])) from <database>.<table> where <optional condition>
+```
+
+###### Examples
+<pre>
+<b>avg</b> by (<b>source_ip</b>) (rate(<b>mos</b>[<b>60</b>])) from <b>my_database.my_table</b>
+</pre>
+<pre>
+<b>sum</b> by (<b>ruri_user, from_user</b>) (rate(<b>duration</b>[<b>300</b>])) from <b>my_database.my_table</b> where <b>duration > 10</b>
+</pre>
 
