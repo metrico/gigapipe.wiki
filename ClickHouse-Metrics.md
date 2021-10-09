@@ -21,6 +21,7 @@ The `clickhouse` cLoki macro accepts the following parameters:
 |metric   | function for metric values |
 |where    | where condition *(optional)* |
 |interval | interval in seconds *(optional)* |
+|timefield|	time/date field name (optional)|
 
 #### Example
 In this example, we'll query database **my_database** and table **my_table** to extract the average value of column **mos** as metric, and **source_ip** as one of many possible grouping tags. We can optionally specify a `WHERE` clause and specify the interval for our response resolution.  
@@ -33,6 +34,7 @@ clickhouse({
   metric="<b>avg(mos)</b>", 
   where="<b>mos > 0</b>", 
   interval="<b>60</b>" 
+  timefield="<b>record_datetime</b>"
 })
 </pre>
 
@@ -44,7 +46,7 @@ SELECT <b>source_ip</b>, groupArray((t, c)) AS groupArr
 FROM (
   SELECT (intDiv(toUInt32(record_datetime), <b>60</b>) * 60) * 1000 AS t, <b>source_ip, avg(mos)</b> c 
   FROM <b>my_database.my_table</b> 
-  PREWHERE record_datetime BETWEEN 1610533076 AND 1610536677 AND <b>mos > 0</b> 
+  PREWHERE <b>record_datetime</b> BETWEEN 1610533076 AND 1610536677 AND <b>mos > 0</b> 
   GROUP BY t, source_ip ORDER BY t, source_ip
 ) 
 GROUP BY source_ip ORDER BY source_ip
