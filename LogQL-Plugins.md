@@ -4,7 +4,7 @@
 
 * WORK IN PROGRESS!
 
-Missing a function in cLoki? Extend functionality in in _no time_ using [cLoki Plugins](https://github.com/lmangani/cLoki/tree/master/plugins)
+Missing a LogQL function in cLoki? Extend functionality in in _no time_ using [cLoki Plugins](https://github.com/lmangani/cLoki/tree/master/plugins)
 
 ## Example
 
