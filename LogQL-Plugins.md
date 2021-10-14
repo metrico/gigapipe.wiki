@@ -6,9 +6,9 @@
 
 Missing a LogQL function in cLoki? Extend functionality in in _no time_ using [cLoki Plugins](https://github.com/lmangani/cLoki/tree/master/plugins)
 
-## Custom Unwrapped Range Aggregation
+## Unwrapped Range Aggregation
 
-For example you need to add a unwrapped range aggregator `derivative`:
+In this example we will add a new unwrapped range aggregator `derivative`:
 
 `derivative=(last_unwrapped_value_in_range - first_unwrapped_value_in_range) / (last_time_in_range - first_time_in_range)`
 
