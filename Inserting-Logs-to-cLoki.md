@@ -1,6 +1,6 @@
 <img width=100 src="https://user-images.githubusercontent.com/1423657/50455638-a8c41580-094f-11e9-8b43-dd0a9ae0f622.png">
 
-# Loki Logging
+# cLoki Logging
 
 paStash can be used to easily ship logs to [cLoki](https://github.com/lmangani/cloki/) from a variety of inputs
 
