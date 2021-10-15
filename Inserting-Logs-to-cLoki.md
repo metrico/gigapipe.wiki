@@ -2,7 +2,9 @@
 
 # cLoki Logging
 
-paStash can be used to easily ship logs to [cLoki](https://github.com/lmangani/cloki/) from a variety of inputs
+cLoki supports any Loki Agent using HTTP/JSON or Protobuf inserts through its PUSH API.
+
+Alternatively, our paStash Agent can be used to easily ship logs to [cLoki](https://github.com/lmangani/cloki/) from a variety of inputs
 
 #### Setup
 Install paStash next-gen and the Loki output plugin globally using npm:
