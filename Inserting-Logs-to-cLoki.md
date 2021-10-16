@@ -54,7 +54,11 @@ output {
 ```
 
 ##### Prometheus Metrics
-Parse prometheus metrics endpoints as Loki logs:
+Scrape and Parse Prometheus /metrics endpoints as Loki logs:
+
+```bash
+# npm install -g @pastash/pastash @pastash/input_prom_scraper
+```
 ```
 input {
   prom_scraper {
