@@ -23,6 +23,13 @@ input {
   }
 }
 
+filter {
+  compute_field {
+    field => type
+    value => "my_logs"
+  }
+}
+
 output {
   loki {
     host => localhost
@@ -45,6 +52,13 @@ input {
     ssl => true
     ssl_key => /etc/letsencrypt/live/host.domain.ext/privkey.pem
     ssl_cert => /etc/letsencrypt/live/host.domain.ext/fullchain.pem
+  }
+}
+
+filter {
+  compute_field {
+    field => type
+    value => "webrtc"
   }
 }
 
@@ -90,16 +104,9 @@ output {
 
 ----------
 
+* Multiple input methods can be used in parallel.
 
-##### Telegraf Input
-* [Telegraf Input](https://github.com/lmangani/cLoki/wiki/Telegraf-HTTP-Input)
-
-----------
-
-
-Multiple input methods can be used in parallel.
-
-Once ready, save to your preferred location _(ie: /etc/pastash_loki.json)_
+Once ready, save the pastash recipe to your preferred location _(ie: /etc/pastash_loki.json)_
 
 #### Usage
 ```
