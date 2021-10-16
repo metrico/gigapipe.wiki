@@ -31,6 +31,10 @@ output {
   }
 }
 ```
+###### Example: Clickhouse Logs 
+* [Clickhouse Logs](https://github.com/sipcapture/paStash/wiki/Clickhouse-Logs-to-Loki)
+
+----------
 
 ##### Real-Time Logs via Secure WebSockets for [streaming clients](https://github.com/lmangani/webrtc-publisher-stats)
 ```
@@ -52,6 +56,8 @@ output {
   }
 }
 ```
+
+----------
 
 ##### Prometheus Metrics
 Scrape and Parse Prometheus /metrics endpoints as Loki logs:
@@ -81,6 +87,15 @@ output {
   }
 }
 ```
+
+----------
+
+
+##### Telegraf Input
+* [Telegraf Input](https://github.com/lmangani/cLoki/wiki/Telegraf-HTTP-Input)
+
+----------
+
 
 Multiple input methods can be used in parallel.
 
