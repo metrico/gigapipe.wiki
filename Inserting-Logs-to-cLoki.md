@@ -89,7 +89,7 @@ input {
 filter {
   compute_field {
     field => emitter
-    value => prometheus-ABC123
+    value => pastash
   }
 }
 
@@ -101,6 +101,7 @@ output {
   }
 }
 ```
+<img src="https://i.imgur.com/yBabF3L.png" />
 
 ----------
 
