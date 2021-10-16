@@ -12,7 +12,9 @@ Install paStash next-gen and the Loki output plugin globally using npm:
 # npm install -g @pastash/pastash @pastash/output_loki
 ```
 
-#### Recipe
+#### Recipes
+
+##### Log Files
 In this super simple recipe we'll use the file input and loki output, with an optional wss socket for live logs:
 ```
 input {
@@ -30,7 +32,7 @@ output {
 }
 ```
 
-#### Real-Time Logs via Secure WebSockets for [streaming clients](https://github.com/lmangani/webrtc-publisher-stats)
+##### Real-Time Logs via Secure WebSockets for [streaming clients](https://github.com/lmangani/webrtc-publisher-stats)
 ```
 input {
   ws {
@@ -50,6 +52,33 @@ output {
   }
 }
 ```
+
+##### Prometheus Metrics
+Parse prometheus metrics endpoints as Loki logs:
+```
+input {
+  prom_scraper {
+    url => "http://demo.robustperception.io:9100/metrics"
+  }
+}
+
+filter {
+  compute_field {
+    field => emitter
+    value => prometheus-ABC123
+  }
+}
+
+output {
+  loki {
+    host => localhost
+    port => 3100
+    path => "/loki/api/v1/push"
+  }
+}
+```
+
+Multiple input methods can be used in parallel.
 
 Once ready, save to your preferred location _(ie: /etc/pastash_loki.json)_
 
