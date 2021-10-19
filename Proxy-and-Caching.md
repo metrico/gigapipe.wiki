@@ -5,7 +5,7 @@ When using cLoki with many users and dashboards, you might want to protect again
 
 ### Installation
 ```
-wget -qO- https://github.com/Vertamedia/chproxy/releases/download/v1.14.0/chproxy-linux-amd64-v1.14.0.tar.gz | tar xvz - -C /tmp
+wget -qO- https://github.com/Vertamedia/chproxy/releases/download/v1.14.0/chproxy-linux-amd64-v1.14.0.tar.gz | tar xvz -C /tmp
 mv /tmp/chproxy /usr/local/bin/chproxy
 chmod +x /usr/local/bin/chproxy
 ```
