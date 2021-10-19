@@ -4,7 +4,7 @@ When using cLoki with many users and dashboards, you might want to protect again
 :star: chproxy provides a fast, transparent caching proxy for cLoki in front of a clickhouse server or server cluster.
 
 ### Installation
-```
+```bash
 wget -qO- https://github.com/Vertamedia/chproxy/releases/download/v1.14.0/chproxy-linux-amd64-v1.14.0.tar.gz | tar xvz -C /tmp
 mv /tmp/chproxy /usr/local/bin/chproxy
 chmod +x /usr/local/bin/chproxy
@@ -12,7 +12,7 @@ chmod +x /usr/local/bin/chproxy
 
 #### Proxy Configuration
 Create a configuration file for chproxy in `/etc/chproxy.yml` using your clickhouse settings:
-```
+```yaml
 server:
   http:
     listen_addr: ":8124"
@@ -42,7 +42,7 @@ caches:
 
 #### Service Configuration
 Create a service file in `/etc/systemd/system/chproxy.service`
-```
+```bash
 [Unit]
 Description=Clickhouse Proxy
 After=network.target
@@ -59,7 +59,7 @@ WantedBy=multi-user.target
 ```
 
 #### Start Service
-```
+```bash
 systemctl daemon-reload
 systemctl start chproxy
 ```
