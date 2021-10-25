@@ -18,3 +18,5 @@
 * [ Clickhouse Table Queries ](https://github.com/lmangani/cLoki/wiki/ClickHouse-Metrics)
 * [ Telegraf Input ](https://github.com/lmangani/cLoki/wiki/Telegraf-HTTP-Input)
 
+### Developers: Join us!
+The cLoki project invites all developers and contributors to join us in creating the best open source PromQL API available!
