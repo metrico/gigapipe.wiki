@@ -36,14 +36,14 @@ A log pipeline can be appended to a log stream selector to further process and f
 
 A log pipeline can be composed of:
 
-* _[Line Filter Expression](#line-filter-expressions)_
+* _[Line Filter Expression](#line-filter-expression)_
 * _[Parser Expression](#parser-expression)_
-* _Label Filter Expression_
-* _Line Format Expression_
+* _[Label Filter Expression](#label-filter-expression)_
+* _[Line Format Expression](#line-format-expression)_
 * _Labels Format Expression_
 * _Unwrap Expression (metrics)_
 
-#### Line Filter Expressions
+#### Line Filter Expression
 The line filter expressions are used to filter the contents of returned logs, discarding those lines that do not match the case sensitive expression.
 
 The following filter operators are supported:
@@ -96,6 +96,16 @@ Label filters work like label matchers and use the same operations (`=`,`!=`,`=~
 
 --------------------
 #### Line Format Expression
+Line Format expression allows the re-formatting of parts of a log line. It can extract items from parsed json.
+
+To extract a *parameter* we use "{{}}" to surround it and extract it as the displayed log line as a result. Any thing can be added to this line format, to allow for additional notes or formatting.
+
+```
+{job="0.6611336793589486_json"} | json | line_format "My field : {{my_field}}"
+```
+
+Creates new log lines of the string "My field: VALUE"
+
 --------------------
 #### Labels Format Expression
 --------------------
