@@ -32,9 +32,9 @@ NOTE! `label !~ ".+"` shows nothing instead of all the logs without `label`. All
 
 * [x] json with parameters
 * [x] json without parameters
+* [x] regexp
 * [ ] logfmt
 * [ ] pattern
-* [x] regexp (BETA release)
 * [ ] unpack
 
 ## Log Range Aggregations
