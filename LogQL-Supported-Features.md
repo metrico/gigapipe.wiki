@@ -76,6 +76,12 @@ The json parser operates in two modes:
   * Using `| json label="expression"` in your pipeline will extract only the specified json fields to labels. 
   * ```{job="0.6611336793589486_json"} | json my_field="json_field"```
 
+##### regexp
+The regexp parser operates against log string and requires named groups for matching.
+
+Example: extract a new label named `token` from a string ie: `YYYY-MM-DDT00:00:00Z ... Reserving 1.1Mb of memory`
+ * ```{type="clickhouse"} |~"Reserving" | regexp "Reserving (?<token>\\d+.\\d+)"```
+
 --------------------
 #### Label Filter Expression
 Label filter expression allows filtering log line using their original and extracted labels. It can contain multiple predicates.
