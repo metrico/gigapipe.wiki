@@ -1,4 +1,4 @@
-# cLoki
+<img src="https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png" width=200 />
 
 ## Installation
 This wiki page will help new users install and activate their clickhouse-powered `cLoki` as a service
