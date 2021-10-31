@@ -32,10 +32,39 @@ pm2 save
 pm2 startup
 ```
 
-### GO
+### Test
 Your `cloki` instance should now be running, ready to write/read logs or access any clickhouse table for metrics
 
 - Connect cLoki to Grafana using the native [Loki Datasource](https://grafana.com/docs/loki/latest/getting-started/grafana/)
 - Insert logs using [pastash](https://github.com/sipcapture/paStash/wiki/Example:-Loki)
 - Generate [Timeseries from any table](https://github.com/lmangani/cLoki#timeseries)
+
+
+---------
+
+### PM2 Ecosystem
+multiple instances of cloki can be managed using pm2 ecosystem files _(in separate directories)_
+
+```
+module.exports = {
+  apps : [{
+    name   : "cloki_custom",
+    script : " cd $(dirname $(readlink -f `which cloki`)) && ./cloki.js",
+    env: {
+      "UUID": "cloki_custom",
+      "CLICKHOUSE_SERVER": "localhost",
+      "CLICKHOUSE_PORT": 8123,
+      "CLICKHOUSE_AUTH": "default:password",
+      "CLICKHOUSE_DB": "cloki_custom",
+      "CLOKI_USER": "demo",
+      "CLOKI_PASSWORD": "demo",
+      "LABELS_DAYS": 7,
+      "SAMPLES_DAYS": 7,
+      "PORT": 3200,
+      "DEBUG": false
+    }
+  }]
+}
+```
+
 
