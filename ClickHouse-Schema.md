@@ -24,6 +24,26 @@ ENGINE = MergeTree
     ORDER BY (fingerprint, timestamp_ms);
 ```
 
+## Database Schema for cluster
+
+```
+CREATE TABLE distributed_time_series (
+    date Date,
+    fingerprint UInt64,
+    labels String,
+    name String
+) ENGINE = Distributed('cloki','cloki','time_series',fingerprint);
+
+
+CREATE TABLE distributed_samples (
+    fingerprint UInt64,
+    timestamp_ms Int64,
+    value Float64,
+    string String
+) ENGINE = Distributed('cloki','cloki','samples',fingerprint);
+
+```
+
 ## Raw Queries
 ### CREATE
 #### DATABASE
