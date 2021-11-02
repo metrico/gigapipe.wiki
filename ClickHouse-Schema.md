@@ -17,7 +17,7 @@ CREATE TABLE samples (
     fingerprint UInt64,
     timestamp_ms Int64,
     value Float64,
-    string String,
+    string String
 )
 ENGINE = MergeTree
     PARTITION BY toDate(timestamp_ms / 1000)
