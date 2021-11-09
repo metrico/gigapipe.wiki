@@ -8,4 +8,5 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 * [x] /loki/api/v1/label
 * [x] /loki/api/v1/label/_name_/values
 * [x] /loki/api/v1/tail
-* [x] /loki/api/v1/tail
+* [x] /hello 
+* [x] /ready
