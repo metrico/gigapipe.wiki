@@ -1,4 +1,4 @@
-##HTTP API
+## CLOKI HTTP API
 
 cLoki API Functions are loosely implemented as documented by the Loki API reference.
 
