@@ -22,9 +22,10 @@ NOTE! `label !~ ".+"` shows nothing instead of all the logs without `label`. All
 * [x] `!=`: not equal
 * [x] `=~`: regex matches
 * [x] `!~`: regex does not match
+* [x] 'or' and 'and' operators
 
 ### Number and duration filters are unsupported
-### `OR` and `,` expressions are unsupported
+### `,` expressions are unsupported
 
 ## Parser Expression
 
