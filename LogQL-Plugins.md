@@ -171,6 +171,119 @@ module.exports = class extends PluginLoaderBase {
 }
 ```
 
+## Parser plugin implementation (like json, regexp, etc)
+
+If you want to create your own parser of log lines or fix some of unsupported ones, you can create
+a plugin of "parser_registry" type.
+
+### plugnplay.yml file
+The plugnplay.yml file of a plugin should have "parser_registry" type. No other requirements.
+```
+id: label_to_row
+name: Label to Time Series
+description: Convert label to  extra time series
+loader: index.js
+type: parser_registry
+```
+
+### The plugin API
+The plugin loader class should implement `exportSync` method returning an object with the special structure:
+```
+exportSync (options) {
+  return {
+    <your parser function name>: {
+      /**
+      * @param parameters {string[]} stringified (!but not unquoted!) generic parameters array like 
+      *   ['parameter1', 'label2="parameter2"']  
+      */
+      map: (parameters) => {
+        /**
+        * @param entry {{labels: Object<string, string>, string: string, timestamp_ms: number}}
+        * @returns {{labels: Object<string, string>, string: string, timestamp_ms: number}}
+        */ 
+        return (entry) => {
+          ... here goes the parser ...
+        }
+      },
+      /**
+      * @param parameters {string[]} stringified (!but not unquoted!) generic parameters array like 
+      *   ['parameter1', 'label2="parameter2"']  
+      */
+      remap: (parameters) => {
+        /**
+        * @param emit {function({labels: Object<string, string>, string: string, timestamp_ms: number})}
+        * @param entry {{labels: Object<string, string>, string: string, timestamp_ms: number}}
+        */ 
+        return (emit, entry) => {
+          ... here goes the parser ...
+        }
+    }
+  }
+}
+```
+Your parser function should implement one of map and remap functions. Use `map` if you want to exactly an incoming 
+entry (one entry incoming to generate one entry). Remap can afford you to generate more than one entry on one incoming
+or to filter out some incoming entries. Use the `emit` function if you want to output an entry down to the pipeline 
+in that case.
+
+### Example
+Here is an example of plugin that extract labels from incoming entry and creates multiple entries like 
+`{label: <extracted label>}: value of the label`
+
+plugnplay.yml
+```
+id: label_to_row
+name: Label to Time Series
+description: Convert label to  extra time series
+loader: index.js
+type: parser_registry
+```
+
+index.js
+```
+const { PluginLoaderBase } = require('plugnplay')
+
+module.exports = class extends PluginLoaderBase {
+  exportSync (options) {
+    return {
+      label_to_row: {
+        /**
+         *
+         * @param parameters {string[]}
+         */
+        remap: (parameters) => {
+          const labelsToRemap = parameters.length
+            ? JSON.parse(parameters[0]).split(',').map(p => p.trim())
+            : undefined
+          return (emit, entry) => {
+            if (labelsToRemap) {
+              for (const l of labelsToRemap) {
+                if (entry.labels[l]) {
+                  const rm = {
+                    ...entry,
+                    labels: { label: l },
+                    string: entry.labels[l]
+                  }
+                  emit(rm)
+                }
+              }
+              return
+            }
+            for (const [l, v] of Object.entries(entry)) {
+              emit({
+                ...entry,
+                labels: { label: l },
+                string: v
+              })
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 ## Macro plugin implementation (macros)
 
 cLoki parses logql requests using the bnf package https://github.com/daKuleMune/nodebnf#readme
