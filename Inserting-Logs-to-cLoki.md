@@ -2,9 +2,23 @@
 
 # cLoki Inputs
 
-cLoki supports any Loki Agent using HTTP/JSON or Protobuf inserts through its PUSH API such as PromTail.
+cLoki supports any Loki Agent using HTTP/JSON or Protobuf inserts through its PUSH API.
 
-Alternatively, our paStash Agent can be used to easily ship logs to [cLoki](https://github.com/lmangani/cloki/) from a variety of inputs
+The following clients are supported for sending logs:
+
+- [PaStash](#pastash)
+- [Grafana Agent](#grafana-agent)
+- [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/)
+- [Docker Driver](https://grafana.com/docs/loki/latest/clients/docker-driver/)
+- [Fluentd](https://grafana.com/docs/loki/latest/clients/fluentd/)
+- [Fluent Bit](https://grafana.com/docs/loki/latest/clients/fluentbit/)
+- [Logstash](https://grafana.com/docs/loki/latest/clients/logstash/)
+- [Lambda Promtail](https://grafana.com/docs/loki/latest/clients/lambda-promtail/)
+
+----------
+
+## paStash
+The paStash Agent can be used to easily ship logs to [cLoki](https://github.com/lmangani/cloki/) from a variety of inputs
 
 #### Setup
 Install paStash next-gen and the Loki output plugin globally using npm:
@@ -115,7 +129,7 @@ Once ready, save the pastash recipe to your preferred location _(ie: /etc/pastas
 ```
 
 
-## Docker
+### Docker
 For those using Docker there's a ready to go container for Loki output
 ```
 pastash:
@@ -126,5 +140,50 @@ pastash:
       - /var/log:/var/log:ro
 ```
 
-## Documentation
+### Documentation
 Please consult the [paStash Wiki](https://github.com/sipcapture/paStash/wiki) for additional documentation and examples
+
+
+## Grafana Agent
+Install [Grafana Agent] using the official documentation.
+
+The agent configuration is stored in `/etc/grafana-agent.yaml`
+
+This example will scrape and send info from all logs in `/var/log` that end in log. They are labeled with `varlogs` as the job and `job_name`
+```
+loki:
+  configs:
+  - name: default
+    positions:
+      filename: /tmp/positions.yaml
+    scrape_configs:
+      - job_name: varlogs
+        static_configs:
+          - targets: [localhost]
+            labels:
+              job: varlogs
+              __path__: /var/log/*log
+    clients:
+      - url: http://cloki.host:3100/loki/api/v1/push
+        basic_auth:
+          username: <User>
+          password: <Password>
+```
+
+
+Here is another example, scraping logs for a minecraft server with logs stored in a subdirectory of the /home directory of a special minecraft user.
+
+```
+      - job_name: minecraftlog
+        static_configs:
+          - targets: [localhost]
+            labels:
+              job: minecraft
+              __path__: /home/MCuser/minecraft/logs/latest.log
+```
+
+Anytime you change the agent configuration, you must restart the agent for the new configuration to take effect.
+
+```
+sudo systemctl restart grafana-agent.service
+```
