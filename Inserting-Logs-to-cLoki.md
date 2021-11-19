@@ -143,6 +143,7 @@ pastash:
 ### Documentation
 Please consult the [paStash Wiki](https://github.com/sipcapture/paStash/wiki) for additional documentation and examples
 
+----------
 
 ## Grafana Agent
 Install [Grafana Agent] using the official documentation.
