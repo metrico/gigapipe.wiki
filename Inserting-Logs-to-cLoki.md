@@ -14,6 +14,7 @@ The following clients are supported for sending logs:
 - [Fluent Bit](https://grafana.com/docs/loki/latest/clients/fluentbit/)
 - [Logstash](https://grafana.com/docs/loki/latest/clients/logstash/)
 - [Lambda Promtail](https://grafana.com/docs/loki/latest/clients/lambda-promtail/)
+- [AWS](https://grafana.com/docs/loki/latest/clients/aws/)
 
 ----------
 
