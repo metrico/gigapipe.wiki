@@ -6,7 +6,7 @@ This wiki page will help new users install and activate their clickhouse-powered
 ### READY
 The following requirements must be in place before proceeding:
 - `clickhouse-server` server w/ authentication
-- `nodejs` 12.x or 14.x w/ `npm` installed
+- `nodejs` 14.x or 16.x w/ `npm` installed
 
 ### SET
 Install `cloki` and `pm2` using `npm`
