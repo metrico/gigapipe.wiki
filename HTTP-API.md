@@ -28,7 +28,7 @@ curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/ap
 ###### QUERY Logs
 
 ```console
-# curl localhost:3100/loki/api/v1/query?query='{__name__="up"}'
+# curl -G -s localhost:3100/loki/api/v1/query_range --data-urlencode 'query={__name__="up"}'
 ```
 
 ```json
@@ -68,7 +68,7 @@ curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/ap
 ###### QUERY Label Values
 
 ```console
-# curl 'localhost:3100/loki/api/v1/__name__/values'
+# curl 'localhost:3100/loki/api/v1/label/__name__/values'
 ```
 
 ```json
