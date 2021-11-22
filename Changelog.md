@@ -1,4 +1,14 @@
-### v1.1.13 - Current
+### v1.1.15
+
+#### What's Changed
+* Switched to SnappyJS dependency to allow use across all operating systems
+
+### v1.1.14
+
+#### What's Changed
+* Rollback on MTL_TTL
+
+### v1.1.13
 
 #### What's Changed
 * Readme Update Only
