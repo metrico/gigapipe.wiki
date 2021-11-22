@@ -20,10 +20,10 @@ We can use operations on both the log stream selectors and filter expressions to
 
 ### Log Stream Selectors Operators
 
-*  = : equals
-*  != : not equals
-*  =~ : regex matches
-*  !~ : regex does not match
+* ```= : equals```
+* ```!= : not equals```
+* ```=~ : regex matches```
+* ```!~ : regex does not match```
 
 #### Examples
 
@@ -47,10 +47,10 @@ Show all log lines for 2 jobs with different names
 
 Used for testing text within log line streams.
 
-* |= : equals
-* != : not equals
-* |~ : regex matches
-* !~ : regex does not match
+* ```|= : equals```
+* ```!= : not equals```
+* ```|~ : regex matches```
+* ```!~ : regex does not match```
 
 #### Examples
 
@@ -168,12 +168,12 @@ Group multiple log streams by job and unit
 
 Comparison Operators. Used for testing numeric values present in scalars and vectors.
 
-* == (equality)
-* != (inequality)
-* > (greater than)
-* >= (greater than or equal to)
-* < (less than)
-* <= (less than or equal to)
+* ```== (equality)```
+* ```!= (inequality)```
+* ```> (greater than)```
+* ```>= (greater than or equal to)```
+* ```< (less than)```
+* ```<= (less than or equal to)```
 
 #### Examples
 
@@ -200,9 +200,9 @@ Following examples will succeed with our current version v1.1.x
 
 These can be applied to both range and instance vectors
 
-* and : Both sides must be true
-* or : One on either side must be true
-* unless : Return values unless value
+* ```and : Both sides must be true```
+* ```or : One on either side must be true```
+* ```unless : Return values unless value```
 
 #### Examples
 
@@ -216,12 +216,12 @@ Return values between 2 and 5
 
 ### Arithmetic Operators
 
-* + : Add
-* - : Subtract
-* \* : Multiply
-* / : Divide
-* % : Modulus
-* ^ : Power/Exponentiation
+* ```+ : Add```
+* ```- : Subtract```
+* ```* : Multiply```
+* ```/ : Divide```
+* ```% : Modulus```
+* ```^ : Power/Exponentiation```
 
 #### Examples
 
