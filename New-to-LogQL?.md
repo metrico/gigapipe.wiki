@@ -18,6 +18,7 @@ A LogQL query consists of,
 
 We can use operations on both the log stream selectors and filter expressions to refine them.
 
+
 ### Log Stream Selectors Operators
 
 * ```= : equals```
@@ -42,6 +43,7 @@ Return all log lines for the job systemd-journal and the unit cron.service
 Show all log lines for 2 jobs with different names
 
 ```{job=~"cloki/systemd-journal|systemd-journal"}```
+
 
 ### Filter Expressions Operators
 
@@ -82,6 +84,7 @@ Return lines including the text "status 403" or "status 503" using regex
 
 ```{job="systemd-journal"} |~ "status [45]03"```
 
+
 ### Range and Instance Vectors
 
 The data so far is returned as streams of log lines. We can graph these in visualizations if we convert them to vectors. We can aggregate the lines into numeric values, such as counts, which then become known as instance or range vectors.
@@ -115,6 +118,7 @@ The count of errors at 1h time intervals
 
 ```count_over_time({job="systemd-journal"} |= "error" [1h])```
 
+
 ### Aggregate Functions
 
 An aggregate function converts a range vector result into a single instance vector.
@@ -126,7 +130,6 @@ An aggregate function converts a range vector result into a single instance vect
 * ```stddev : Calculate the standard deviation of the values from all instance vectors in the range at time```
 * ```stdvar : Calculate the standard variance of the values from all instance vectors in the range at time```
 * ```count : Count the number of elements all all instance vectors in the range at time```
-
 
 #### Examples
 
@@ -141,6 +144,7 @@ Show the minimum value from all instance vectors in the range at time
 Show the maximum value from all instance vectors in the range at time
 
 ```max(count_over_time({job="systemd-journal"}[1m]))```
+
 
 ### Aggregate Group
 
@@ -164,6 +168,7 @@ Group multiple log streams by job and unit
 
 ```sum(count_over_time({job=~"cloki/systemd-journal|systemd-journal"}[1m])) by (job,unit)```
 
+
 ### Comparison Operators
 
 Comparison Operators. Used for testing numeric values present in scalars and vectors.
@@ -185,45 +190,21 @@ Returns values less than or equal to 1
 
 ```sum(count_over_time({job="systemd-journal"}[1m])) <= 1```
 
-## Roadmap Features - Work In Progress
-
-Contact us, if you are interested in below operators.
-
-Following examples will succeed with our current version v1.1.x
-
-#### Logical Operator
-
-```{job="systemd-journal"} | json | mem > 20 and mem < 30```
-```{job="systemd-journal"} | json | mem < 30 or mem > 80```
 
 ### Logical Operators 
 
-These can be applied to both range and instance vectors
+These can be used to add filter conditions
 
 * ```and : Both sides must be true```
 * ```or : One on either side must be true```
-* ```unless : Return values unless value```
 
 #### Examples
 
-Returns values greater than 4 or values less then or equal to 1
+Returns only values smaller than 20% and smaller than 30%
 
-```sum(count_over_time({job="systemd-journal"}[1m])) > 4 or sum(count_over_time({job="systemd-journal"}[1m])) <= 1```
+```{job="systemd-journal"} | json | mem > 20 and mem < 30```
 
-Return values between 2 and 5
+Return only values below 30% or above 80%
 
-```sum(count_over_time({job="systemd-journal"}[1m])) > 2 and sum(count_over_time({job="systemd-journal"}[1m])) < 5```
+```{job="systemd-journal"} | json | mem < 30 or mem > 80```
 
-### Arithmetic Operators
-
-* ```+ : Add```
-* ```- : Subtract```
-* ```* : Multiply```
-* ```/ : Divide```
-* ```% : Modulus```
-* ```^ : Power/Exponentiation```
-
-#### Examples
-
-```sum(count_over_time({job="systemd-journal"}[1m])) * 10```
-```sum(count_over_time({job="systemd-journal"}[1m])) % 2```
