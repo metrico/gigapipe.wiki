@@ -86,10 +86,10 @@ Return lines including the text "status 403" or "status 503" using regex
 
 The data so far is returned as streams of log lines. We can graph these in visualizations if we convert them to vectors. We can aggregate the lines into numeric values, such as counts, which then become known as instance or range vectors.
 
-* count_over_time : Shows the total count of log lines for time range
-* rate : Similar as count_over_time but converted to number of entries per second
-* bytes_over_time : Number of bytes in each log stream in the range
-* bytes_rate : Similar to bytes_over_time but converted to number of bytes per second
+* ```count_over_time : Shows the total count of log lines for time range```
+* ```rate : Similar as count_over_time but converted to number of entries per second```
+* ```bytes_over_time : Number of bytes in each log stream in the range```
+* ```bytes_rate : Similar to bytes_over_time but converted to number of bytes per second```
 
 #### Examples
 
@@ -119,13 +119,13 @@ The count of errors at 1h time intervals
 
 An aggregate function converts a range vector result into a single instance vector.
 
-* sum : Calculate the total of all instance vectors in the range at time
-* min : Show the minimum value from all instance vectors in the range at time
-* max : Show the maximum value from all instance vectors in the range at time
-* avg : Calculate the average of the values from all instance vectors in the range at time
-* stddev : Calculate the standard deviation of the values from all instance vectors in the range at time
-* stdvar : Calculate the standard variance of the values from all instance vectors in the range at time
-* count : Count the number of elements all all instance vectors in the range at time
+* ```sum : Calculate the total of all instance vectors in the range at time```
+* ```min : Show the minimum value from all instance vectors in the range at time```
+* ```max : Show the maximum value from all instance vectors in the range at time```
+* ```avg : Calculate the average of the values from all instance vectors in the range at time```
+* ```stddev : Calculate the standard deviation of the values from all instance vectors in the range at time```
+* ```stdvar : Calculate the standard variance of the values from all instance vectors in the range at time```
+* ```count : Count the number of elements all all instance vectors in the range at time```
 
 
 #### Examples
