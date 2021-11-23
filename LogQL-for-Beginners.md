@@ -1,4 +1,5 @@
-# LOGQL - cLoki Log Query Language
+# [LogQL](https://grafana.com/docs/loki/latest/logql/)
+#### PromQL-inspired query language for Logs
 
 ## The Basics
 
