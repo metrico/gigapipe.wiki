@@ -253,3 +253,7 @@ Return only values below 30% or above 80%
 ```{job="systemd-journal"} | json | mem < 30 or mem > 80```
 
 -------
+
+## Custom Functions
+
+Anything missing? cLoki/LogQL can be extended using [custom plugins](https://github.com/lmangani/cLoki/wiki/LogQL-Plugins)
