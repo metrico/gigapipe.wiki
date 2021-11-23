@@ -1,5 +1,5 @@
 # [LogQL](https://grafana.com/docs/loki/latest/logql/)
-#### PromQL-inspired query language for Logs
+#### Extensible PromQL-inspired query language for Logs
 
 ## The Basics
 
