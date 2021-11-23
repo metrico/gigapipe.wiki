@@ -9,8 +9,8 @@ cLoki allows many forms of data such as logs, values, strings etc, to be streame
 
 There are two types of LogQL queries:
 
-  * Log queries returning the contents of log lines as streams.
-  * Metric queries that convert logs into value matrices.
+  * [Log queries](https://grafana.com/docs/loki/latest/logql/log_queries/) returning the contents of log lines as streams.
+  * [Metric queries](https://grafana.com/docs/loki/latest/logql/metric_queries/) that convert logs into value matrices.
 
 A LogQL query consists of,
 
