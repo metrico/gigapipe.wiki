@@ -21,31 +21,7 @@ cd $(dirname $(readlink -f `which cloki`)) \
   pm2 start cloki --name "cloki"
 ```
 
-Check the status of your service
-```bash
-pm2 status cloki
-```
-
-No errors? Great! Save your service and enable it for startup
-```bash
-pm2 save
-pm2 startup
-```
-
-### Test
-Your `cloki` instance should now be running, ready to write/read logs or access any clickhouse table for metrics
-
-- Connect cLoki to Grafana using the native [Loki Datasource](https://grafana.com/docs/loki/latest/getting-started/grafana/)
-- Insert logs using [pastash](https://github.com/sipcapture/paStash/wiki/Example:-Loki)
-- Start using [LogQL](https://github.com/lmangani/cLoki/wiki/LogQL-for-Beginners)
-- Generate [Timeseries from any table](https://github.com/lmangani/cLoki#timeseries)
-
-
----------
-
-### PM2 Ecosystem
-multiple instances of cloki can be managed using pm2 ecosystem files _(in separate directories)_
-
+Alternatively, cloki instances can be initiated and managed using pm2 ecosystem files
 ```
 module.exports = {
   apps : [{
@@ -61,11 +37,33 @@ module.exports = {
       "CLOKI_PASSWORD": "demo",
       "LABELS_DAYS": 7,
       "SAMPLES_DAYS": 7,
-      "PORT": 3200,
+      "PORT": 3100,
       "DEBUG": false
     }
   }]
 }
 ```
+
+
+Check the status of your service
+```bash
+pm2 status cloki
+```
+
+No errors? Great! Save your service and enable it for startup
+```bash
+pm2 save
+pm2 startup
+```
+
+### GO
+Your `cloki` instance should now be running, ready to write/read logs or access any clickhouse table for metrics
+
+- Connect cLoki to Grafana using the native [Loki Datasource](https://grafana.com/docs/loki/latest/getting-started/grafana/)
+- Insert logs using [pastash](https://github.com/sipcapture/paStash/wiki/Example:-Loki)
+- Start using [LogQL](https://github.com/lmangani/cLoki/wiki/LogQL-for-Beginners)
+- Generate [Timeseries from any table](https://github.com/lmangani/cLoki#timeseries)
+
+
 
 
