@@ -32,18 +32,25 @@ Return all log lines for the job systemd-journal
 
 ```{job="systemd-journal"}```
 
+-------
+
 Return all log lines for the unit ssh.service
 
 ```{unit="ssh.service"}```
+
+-------
 
 Return all log lines for the job systemd-journal and the unit cron.service
 
 ```{job="systemd-journal",unit="cron.service"}```
 
+-------
+
 Show all log lines for 2 jobs with different names
 
 ```{job=~"cloki/systemd-journal|systemd-journal"}```
 
+-------
 
 ### Filter Expressions Operators
 
@@ -60,29 +67,43 @@ Return lines including the text "error"
 
 ```{job="systemd-journal"} |= "error"```
 
+-------
+
 Return lines not including the text "error"
 
 ```{job="systemd-journal"} != "error"```
+
+-------
 
 Return lines including the text "error" or "info" using regex
 
 ```{job="systemd-journal"} |~ "error|info"```
 
+-------
+
 Return lines not including the text "error" or "info" using regex
 
 ```{job="systemd-journal"} !~ "error|info"```
+
+-------
 
 Return lines including the text "error" but not including "info"
 
 ```{job="systemd-journal"} |= "error" != "info"```
 
+-------
+
 Return lines including the text "Invalid user" and including ("default" or "cloki") using regex
 
 ```{job="systemd-journal"} |~ "Invalid user (default|cloki)"```
 
+-------
+
 Return lines including the text "status 403" or "status 503" using regex
 
 ```{job="systemd-journal"} |~ "status [45]03"```
+
+-------
 
 
 ### Range and Instance Vectors
@@ -100,9 +121,13 @@ The count of jobs at 1 minutes time intervals
 
 ```count_over_time({job="systemd-journal"}[1m])```
 
+-------
+
 The rate of logs per minute. Rate is similar to count_over_time but shows the entries per second.
 
 ```rate({job="systemd-journal"}[1m])```
+
+-------
 
 ##### Info
 
@@ -137,14 +162,19 @@ Calculate the total of all instance vectors in the range at time
 
 ```sum(count_over_time({job="systemd-journal"}[1m]))```
 
+-------
+
 Show the minimum value from all instance vectors in the range at time
 
 ```min(count_over_time({job="systemd-journal"}[1m]))```
+
+-------
 
 Show the maximum value from all instance vectors in the range at time
 
 ```max(count_over_time({job="systemd-journal"}[1m]))```
 
+-------
 
 ### Aggregate Group
 
@@ -156,17 +186,25 @@ Group a single log stream by unit
 
 ```sum(count_over_time({job="systemd-journal"}[1m])) by (unit)```
 
+-------
+
 Group multiple log streams by job
 
 ```sum(count_over_time({job=~"cloki/systemd-journal|systemd-journal"}[1m])) by (job)```
+
+-------
 
 Group multiple log streams and specific unit by job
 
 ```sum(count_over_time({job=~"cloki/systemd-journal|systemd-journal", unit="cron.service"}[1m])) by (job)```
 
+-------
+
 Group multiple log streams by job and unit
 
 ```sum(count_over_time({job=~"cloki/systemd-journal|systemd-journal"}[1m])) by (job,unit)```
+
+-------
 
 
 ### Comparison Operators
@@ -186,10 +224,13 @@ Returns values greater than 4
 
 ```sum(count_over_time({job="systemd-journal"}[1m])) > 4```
 
+-------
+
 Returns values less than or equal to 1
 
 ```sum(count_over_time({job="systemd-journal"}[1m])) <= 1```
 
+-------
 
 ### Logical Operators 
 
@@ -204,7 +245,10 @@ Returns only values smaller than 20% and smaller than 30%
 
 ```{job="systemd-journal"} | json | mem > 20 and mem < 30```
 
+-------
+
 Return only values below 30% or above 80%
 
 ```{job="systemd-journal"} | json | mem < 30 or mem > 80```
 
+-------
