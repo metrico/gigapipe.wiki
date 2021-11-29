@@ -1,3 +1,8 @@
+### v1.1.17
+
+### What's Changed
+* Refresh /query API for Instant Queries
+
 ### v1.1.16
 
 #### What's Changed
