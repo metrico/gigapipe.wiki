@@ -17,7 +17,7 @@ The following clients are natively supported:
 - [Logstash](https://grafana.com/docs/loki/latest/clients/logstash/)
 - [Lambda Promtail](https://grafana.com/docs/loki/latest/clients/lambda-promtail/)
 - [AWS](https://grafana.com/docs/loki/latest/clients/aws/)
-- [Datadog Vector](https://vector.dev/)
+- [Datadog Vector](https://vector.dev/docs/reference/configuration/sinks/loki/)
 
 ----------
 
