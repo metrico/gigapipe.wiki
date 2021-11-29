@@ -1,10 +1,12 @@
 <img src="https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png" width=200 />
 
 # cLoki Inputs
+cLoki supports any Loki Agent using _HTTP/JSON or Protobuf_ inserts through its PUSH API.
 
-cLoki supports any Loki Agent using HTTP/JSON or Protobuf inserts through its PUSH API.
+![ezgif com-gif-maker (31)](https://user-images.githubusercontent.com/1423657/143876342-85531041-aca5-4892-a218-e8775674867d.gif)
 
-The following clients are supported for sending logs:
+
+The following clients are natively supported:
 
 - [PaStash](#pastash)
 - [Grafana Agent](#grafana-agent)
