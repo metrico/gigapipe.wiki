@@ -1,3 +1,8 @@
+### v1.1.16
+
+#### What's Changed
+* Custom Fastify bodyLimit (Message Size Limit increased)
+
 ### v1.1.15
 
 #### What's Changed
