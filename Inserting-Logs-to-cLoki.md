@@ -89,36 +89,6 @@ output {
 }
 ```
 
-----------
-
-##### Prometheus Metrics
-Scrape and Parse Prometheus /metrics endpoints as Loki logs:
-
-```bash
-# npm install -g @pastash/pastash @pastash/input_prom_scraper
-```
-```
-input {
-  prom_scraper {
-    url => "http://demo.robustperception.io:9100/metrics"
-  }
-}
-
-filter {
-  compute_field {
-    field => emitter
-    value => pastash
-  }
-}
-
-output {
-  loki {
-    host => localhost
-    port => 3100
-    path => "/loki/api/v1/push"
-  }
-}
-```
 <img src="https://i.imgur.com/yBabF3L.png" />
 
 ----------
