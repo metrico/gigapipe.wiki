@@ -79,7 +79,7 @@ Supported functions
 NOTES:
 - In Grafana queries, use `$__interval` for unwrap, ie:  `unwrap data [$__interval]`
 
-## Line Format Expression _(handlebars)_
+## Line Format Expression _([handlebars](https://assemble.io/helpers/helpers-math.html))_
 
 `{label1="val1"} | json | line_format "{{int_valued_label}}"`
 
