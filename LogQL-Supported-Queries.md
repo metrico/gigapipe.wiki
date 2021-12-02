@@ -81,7 +81,15 @@ NOTES:
 
 ## Line Format Expression _([handlebars](https://assemble.io/helpers/helpers-math.html))_
 
+* Filter specific JSON field and only display that:
+
 `{label1="val1"} | json | line_format "{{int_valued_label}}"`
+
+* Perform simple arithmetics `a / (b + c)`:
+
+`{label1="val1"} | json | line_format "{{ divide a (sum b c) }}"`
+
+* Perform other arithmetic functions
 
 `{label1="val1"} | json | line_format "{{int_val}} / 2 = {{ divide int_val 2}}"`
 
