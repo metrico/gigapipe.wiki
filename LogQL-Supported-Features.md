@@ -40,8 +40,7 @@ A log pipeline can be composed of:
 * _[Parser Expression](#parser-expression)_
 * _[Label Filter Expression](#label-filter-expression)_
 * _[Line Format Expression](#line-format-expression)_
-* _Labels Format Expression_
-* _Unwrap Expression_
+* _[Unwrap Expression](#unwrap-expression)_
 
 #### Line Filter Expression
 The line filter expressions are used to filter the contents of returned logs, discarding those lines that do not match the case sensitive expression.
