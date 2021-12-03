@@ -41,7 +41,7 @@ A log pipeline can be composed of:
 * _[Label Filter Expression](#label-filter-expression)_
 * _[Line Format Expression](#line-format-expression)_
 * _Labels Format Expression_
-* _Unwrap Expression (metrics)_
+* _Unwrap Expression_
 
 #### Line Filter Expression
 The line filter expressions are used to filter the contents of returned logs, discarding those lines that do not match the case sensitive expression.
@@ -107,9 +107,17 @@ To extract a *parameter* we use "{{}}" to surround it and extract it as the disp
 Creates new log lines of the string "My field: VALUE"
 
 --------------------
-#### Labels Format Expression
---------------------
-#### Unwrap Expression (metrics)
+#### Unwrap Expression
+Unwrap Expressions allows for the unwrapping of a value to be used in an aggregation. It can extract any parsed json value.
+
+To extract a *value* we first parse the log via json and select the field we are interested in. Then using unwrap we unwrap the data for visualization.
+
+```
+avg_over_time({job="0.6611336793589486_json"} | json myField="my_field" | unwrap myField [5s])"
+```
+
+This extracts the value of my_field and aggregates it into an average of 5s buckets over your chosen timeframe.
+ 
 --------------------
 
 ## Metrics Queries
