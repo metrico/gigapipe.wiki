@@ -77,7 +77,9 @@ curl -G -s localhost:3100/loki/api/v1/query_range --data-urlencode 'query={__nam
 
 ###### INSERT Labels & Metrics _(experimental)_
 
+To directly add a numerical metric to cloki, add the numerical value to the sent line. (The value is 100 in the below example)
+
 ```console
-curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push --data '{"streams":[{"labels":"{\"__name__\":\"metric\"}","entries":[{"timestamp":"2018-12-26T16:00:06.944Z","value":"100"}]}]}'
+curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push --data '{"streams":[{"labels":"{\"__name__\":\"metric\"}","entries":[["timestamp":"2018-12-26T16:00:06.944Z","metric":"type", 100]]}]}'
 ```
 
