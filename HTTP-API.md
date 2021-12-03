@@ -77,7 +77,13 @@ curl -G -s localhost:3100/loki/api/v1/query_range --data-urlencode 'query={__nam
 
 ###### INSERT Labels & Metrics _(experimental)_
 
+Both below variations are accepted
+
 ```console
 curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push --data '{"streams":[{"labels":"{\"__name__\":\"metric\"}","entries":[{"timestamp":"2021-12-26T16:00:06.944Z", "value":100}]}]}'
+```
+
+```console
+curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push --data '{"streams":[{"labels":"{\"__name__\":\"metric\"}","entries":[{"timestamp":"2021-12-26T16:00:06.944Z", "line":"zzz", "value":100}]}]}'
 ```
 
