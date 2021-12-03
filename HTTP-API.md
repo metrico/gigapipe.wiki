@@ -16,7 +16,8 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 ###### INSERT Labels & Logs
 
 ```console
-curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push --data '{"streams":[{"labels":"{\"__name__\":\"up\"}","entries":[{"timestamp":"2018-12-26T16:00:06.944Z","line":"zzz"}]}]}'
+curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push \
+     --data '{"streams":[{"labels":"{\"__name__\":\"up\"}","entries":[{"timestamp":"2018-12-26T16:00:06.944Z", "line":"zzz"}]}]}'
 ```
 
 ###### QUERY Logs
@@ -80,10 +81,12 @@ curl -G -s localhost:3100/loki/api/v1/query_range --data-urlencode 'query={__nam
 Both below variations are accepted
 
 ```console
-curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push --data '{"streams":[{"labels":"{\"__name__\":\"metric\"}","entries":[{"timestamp":"2021-12-26T16:00:06.944Z", "value":100}]}]}'
+curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push \
+     --data '{"streams":[{"labels":"{\"__name__\":\"metric\"}","entries":[{"timestamp":"2021-12-26T16:00:06.944Z", "value":100}]}]}'
 ```
 
 ```console
-curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push --data '{"streams":[{"labels":"{\"__name__\":\"metric\"}","entries":[{"timestamp":"2021-12-26T16:00:06.944Z", "line":"zzz", "value":100}]}]}'
+curl -i -XPOST -H "Content-Type: application/json" http://localhost:3100/loki/api/v1/push \
+     --data '{"streams":[{"labels":"{\"__name__\":\"hybrid\"}","entries":[{"timestamp":"2021-12-26T16:00:06.944Z", "line":"zzz", "value":100}]}]}'
 ```
 
