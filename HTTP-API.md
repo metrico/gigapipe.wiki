@@ -41,7 +41,7 @@ curl -G -s localhost:3100/loki/api/v1/query_range --data-urlencode 'query={__nam
                     "line":"zzz"
                 },
                 {
-                    "timestamp": "1545840006944",
+                    "timestamp":"1545840006944",
                     "line":"zzz"
                 }
             ]
