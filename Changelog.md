@@ -1,19 +1,32 @@
+### v1.1.20
+
+#### What's Changed
+* Added logfmt parsing
+
+### v1.1.19
+
+#### What's Changed
+* Added Support for Metrics (see inserting metrics [here](https://github.com/lmangani/cLoki/wiki/HTTP-API#insert-labels--metrics-experimental) )
+
+### v1.1.18
+
+#### What's Changed
+* Cosmetic Fixes / Documentation Updates
+
 ### v1.1.17
 
 #### What's Changed
 * Refresh /query API for Instant Queries
 
+### Past Releases
+
 ### v1.1.16
 
-#### What's Changed
 * Custom Fastify bodyLimit (Message Size Limit increased)
 
 ### v1.1.15
 
-#### What's Changed
 * Switched to SnappyJS dependency to allow use across all operating systems
-
-### Past Releases
 
 #### v1.1.14
 
