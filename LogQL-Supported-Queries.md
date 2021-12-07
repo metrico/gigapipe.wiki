@@ -23,9 +23,7 @@ NOTE! `label !~ ".+"` shows nothing instead of all the logs without `label`. All
 * [x] `=~`: regex matches
 * [x] `!~`: regex does not match
 * [x] `or`, `and`: chain operators
-
-### Time and duration filters are unsupported
-### "and, or" expressions are partially supported: "and", "or", "()" operators are supported
+* [ ] Time and duration filters _(unsupported)_
 
 ## Parser Expression
 
