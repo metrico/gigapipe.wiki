@@ -72,7 +72,7 @@ Supported functions
 * [x] min_over_time(unwrapped-range): the minimum value of all points in the specified interval
 * [x] first_over_time(unwrapped-range): the first value of all points in the specified interval
 * [x] last_over_time(unwrapped-range): the last value of all points in the specified interval
-* [x] Aggregation operators over unwrapped expressions are supported.
+* [x] [Aggregation operators](https://github.com/lmangani/cLoki/wiki/LogQL-Supported-Queries#aggregation-operators) over unwrapped expressions are supported.
 
 NOTES:
 - In Grafana queries, use `$__interval` for unwrap, ie:  `unwrap data [$__interval]`
