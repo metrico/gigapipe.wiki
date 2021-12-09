@@ -1,3 +1,8 @@
+### v1.1.21
+
+#### What's Changed
+* Node clickhouse sql module support added
+
 ### v1.1.20
 
 #### What's Changed
@@ -13,12 +18,11 @@
 #### What's Changed
 * Cosmetic Fixes / Documentation Updates
 
+### Past Releases
+
 ### v1.1.17
 
-#### What's Changed
 * Refresh /query API for Instant Queries
-
-### Past Releases
 
 ### v1.1.16
 
