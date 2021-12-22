@@ -1,3 +1,8 @@
+### v1.2.0
+
+#### What's changed
+* go native line_format support added
+
 ### v1.1.21
 
 #### What's Changed
