@@ -20,7 +20,7 @@ DELETE /api/prom/rules/{namespace}
 
 ### Configuration
 
-Starting from v1.4.0 cLoki support is set for Alerts via Grafana.
+Starting from v1.3.1 cLoki support is set for Alerts via Grafana.
 
 #### Add a Cortex or Loki managed alerting rule
 
