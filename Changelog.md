@@ -1,7 +1,12 @@
+### v1.3.0
+
+#### What's changed
+* Added Loki syntax "{{.property}}" support behind ```LINE_FMT=go_native``` flag
+
 ### v1.2.0
 
 #### What's changed
-* go native line_format support added
+* go native line_format support added 
 
 ### v1.1.21
 
@@ -13,17 +18,17 @@
 #### What's Changed
 * Added logfmt parsing
 
+
+
+### Past Releases
+
 ### v1.1.19
 
-#### What's Changed
 * Added Support for Metrics (see inserting metrics [here](https://github.com/lmangani/cLoki/wiki/HTTP-API#insert-labels--metrics-experimental) )
 
 ### v1.1.18
 
-#### What's Changed
 * Cosmetic Fixes / Documentation Updates
-
-### Past Releases
 
 ### v1.1.17
 
