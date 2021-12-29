@@ -1,4 +1,4 @@
-<img src="https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png" width=320 /><img src="https://prometheus.io/assets/favicons/android-chrome-192x192.png" width=190 />
+<img src="https://prometheus.io/assets/favicons/android-chrome-192x192.png" width=200 /><img src="https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png" width=320 />
 
 
 
