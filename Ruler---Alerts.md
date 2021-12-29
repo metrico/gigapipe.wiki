@@ -55,6 +55,8 @@ Starting from v1.3.1 cLoki support is set for Alerts via Grafana.
 
 **7.** Click **Save** to save the rule or **Save and exit** to save the rule and go back to the Alerting page.
 
+---------
+
 ### Example 
 
 The following are a few working alert rule examples using both logQL and metrics queries:
