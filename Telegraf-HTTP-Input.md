@@ -11,12 +11,13 @@
 #### Query Metrics
 Logs and Metrics are stored in the same table. 
 
-The following query defaults to the cloki metrics and automatically uses fingerprints and metrics response:
+The `unwrap_value ` can be used to access cloki stored metrics and automatically uses fingerprints in the response:
 ```
-sum by (cpu) (rate(value[60]))
+sum(rate({cpu="cpu0"} | unwrap_value [60s])) by (cpu)
 ```
 <img src="https://user-images.githubusercontent.com/1423657/100233935-aba85600-2f2a-11eb-94db-312069296e16.png" width=800>
 
+------
 
 The following ` | ts` pipe is available to parse regular tag values to fingerprint statistics:
 ```
