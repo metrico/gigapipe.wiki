@@ -42,12 +42,12 @@ When dealing with tables with no timestamp or timefield columns, the following r
 
 <pre>
 clickhouse({ 
-  db="system", 
-  table="disks", 
-  tag="name", 
+  db="<b>system</b>", 
+  table="<b>disks</b>", 
+  tag="<b>name</b>", 
   metric="avg((total_space-free_space)/total_space*100)", 
   where="((total_space-free_space)/total_space*100) < 50", 
-  timefield="false"
+  timefield="<b>false</b>"
 })
 </pre>
 
