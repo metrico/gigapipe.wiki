@@ -9,7 +9,7 @@
 ```
 
 #### Query Metrics
-Logs and Metrics are stored in the same table. 
+Logs and Metrics are stored in different columns within the same table. 
 
 The `unwrap_value ` can be used to access cloki stored metrics and automatically uses fingerprints in the response:
 ```
