@@ -38,6 +38,20 @@ clickhouse({
 })
 </pre>
 
+When dealing with tables with no timestamp or timefield columns, the following reference for single point queries:
+
+<pre>
+clickhouse({ 
+  db="system", 
+  table="disks", 
+  tag="name", 
+  metric="avg((total_space-free_space)/total_space*100)", 
+  where="((total_space-free_space)/total_space*100) < 50", 
+  timefield="false"
+})
+</pre>
+
+
 ##### Clickhouse Query
 The cloki subset query is translated into a native clickhouse query using the relative parameters and time boundaries.
 
@@ -70,3 +84,8 @@ Convert columns to tagged timeseries using the emulated loki 2.0 query format
 <b>sum</b> by (<b>ruri_user, from_user</b>) (rate(<b>duration</b>[<b>300</b>])) from <b>my_database.my_table</b> where <b>duration > 10</b>
 </pre>
 
+
+#### Alerting
+cLoki supports Alert Manager and Grafana Alerting APIs for transpiled `clickhouse` queries
+
+![image](https://user-images.githubusercontent.com/1423657/147671576-d4a21814-e2bf-46a6-bfb3-99489d92658c.png)
