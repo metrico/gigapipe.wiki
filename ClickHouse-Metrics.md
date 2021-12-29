@@ -38,20 +38,6 @@ clickhouse({
 })
 </pre>
 
-When dealing with tables with no timestamp or timefield columns, the following reference for single point queries:
-
-<pre>
-clickhouse({ 
-  db="<b>system</b>", 
-  table="<b>disks</b>", 
-  tag="<b>name</b>", 
-  metric="avg((total_space-free_space)/total_space*100)", 
-  where="((total_space-free_space)/total_space*100) < 50", 
-  timefield="<b>false</b>"
-})
-</pre>
-
-
 ##### Clickhouse Query
 The cloki subset query is translated into a native clickhouse query using the relative parameters and time boundaries.
 
@@ -65,6 +51,22 @@ FROM (
 ) 
 GROUP BY source_ip ORDER BY source_ip
 </pre>
+
+##### Timeless Query
+
+When dealing with tables with no timestamp or timefield columns, the following reference for single point queries:
+
+<pre>
+clickhouse({ 
+  db="<b>system</b>", 
+  table="<b>disks</b>", 
+  tag="<b>name</b>", 
+  metric="avg((total_space-free_space)/total_space*100)", 
+  where="((total_space-free_space)/total_space*100) < 50", 
+  timefield="<b>false</b>"
+})
+</pre>
+
 
 The results are formatted emulating the loki matrix format for tagged timeseries:
 
