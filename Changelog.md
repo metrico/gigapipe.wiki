@@ -1,3 +1,8 @@
+### v1.3.1
+
+#### What's changed
+* Alertman Support, Grafana Advanced Alerting Support added
+
 ### v1.3.0
 
 #### What's changed
