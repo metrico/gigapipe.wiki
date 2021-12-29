@@ -52,9 +52,9 @@ FROM (
 GROUP BY source_ip ORDER BY source_ip
 </pre>
 
-##### Timeless Query
+##### Single Point Query
 
-When dealing with tables with no timestamp or timefield columns, the following reference for single point queries:
+When dealing with tables with no timestamp or timefield columns, use the following reference for single point queries:
 
 <pre>
 clickhouse({ 
