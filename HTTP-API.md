@@ -2,6 +2,7 @@
 
 cLoki API Functions are loosely implemented as documented by the Loki API reference.
 
+#### LogQL
 * [x] /loki/api/v1/push
 * [x] /loki/api/v1/query
 * [x] /loki/api/v1/query_range
@@ -10,6 +11,13 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 * [x] /loki/api/v1/tail
 * [x] /hello 
 * [x] /ready
+#### Alertmanager
+* [x] /api/prom/rules 
+* [x] /api/prom/rules/{namespace}
+* [x] /api/prom/rules/{namespace}/{groupName}
+* [x] /api/prom/rules/{namespace}
+* [x] /api/prom/rules/{namespace}/{groupName}
+* [x] /api/prom/rules/{namespace}
 
 ### API Examples
 
