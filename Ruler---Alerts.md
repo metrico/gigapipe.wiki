@@ -1,4 +1,6 @@
-<img src="https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png" width=200 />
+<img src="https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png" width=320 /><img src="https://dyltqmyl993wv.cloudfront.net/assets/stacks/alertmanager/img/alertmanager-stack-220x234.png" width=190 />
+
+
 
 ## cLoki Ruler / Alert Manager
 cLoki v1.3.1+ implements an [alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) compatible API to support [Grafana Advanced Alerting](https://grafana.com/docs/grafana/latest/alerting/unified-alerting/alerting-rules/create-cortex-loki-managed-rule/)
