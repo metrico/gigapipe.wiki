@@ -52,6 +52,10 @@ FROM (
 GROUP BY source_ip ORDER BY source_ip
 </pre>
 
+The results are formatted emulating the loki matrix format for tagged timeseries:
+
+![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
+
 ##### Single Point Query
 
 When dealing with tables with no timestamp or timefield columns, use the following reference for single point queries:
@@ -67,10 +71,8 @@ clickhouse({
 })
 </pre>
 
+<img src="https://user-images.githubusercontent.com/1423657/147689245-8ebe63af-da25-4ffa-9748-f78d1337357c.png">
 
-The results are formatted emulating the loki matrix format for tagged timeseries:
-
-![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
 
 #### Timeseries
 Convert columns to tagged timeseries using the emulated loki 2.0 query format
