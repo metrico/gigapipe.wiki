@@ -93,3 +93,5 @@ Convert columns to tagged timeseries using the emulated loki 2.0 query format
 cLoki supports Alert Manager and Grafana Alerting APIs for transpiled `clickhouse` queries
 
 ![image](https://user-images.githubusercontent.com/1423657/147671576-d4a21814-e2bf-46a6-bfb3-99489d92658c.png)
+
+![image](https://user-images.githubusercontent.com/1423657/147824177-2ace7bf5-c40e-429b-a81d-0be0b28e7bb7.png)
