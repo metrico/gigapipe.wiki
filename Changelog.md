@@ -1,3 +1,8 @@
+### v1.3.2
+
+#### What's changed
+* CLIQL support for alerting improved
+
 ### v1.3.1
 
 #### What's changed
