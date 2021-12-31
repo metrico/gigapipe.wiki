@@ -71,7 +71,7 @@ clickhouse({
 })
 </pre>
 
-<img src="https://user-images.githubusercontent.com/1423657/147689245-8ebe63af-da25-4ffa-9748-f78d1337357c.png" width=500>
+<img src="https://user-images.githubusercontent.com/1423657/147689245-8ebe63af-da25-4ffa-9748-f78d1337357c.png" width=600>
 
 
 #### Timeseries
