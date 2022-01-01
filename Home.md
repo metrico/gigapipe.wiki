@@ -12,6 +12,7 @@
 * [ Installation & Usage ](https://github.com/lmangani/cLoki/wiki/Installation-&-Usage)
 * [ Inserting Logs ](https://github.com/lmangani/cLoki/wiki/Inserting-Logs-to-cLoki)
 * [ Supported Queries ](https://github.com/lmangani/cLoki/wiki/LogQL-Supported-Queries)
+* [ Changelog ](https://github.com/lmangani/cLoki/wiki/Changelog)
 
 ### Advanced Topics
 
