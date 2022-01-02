@@ -5,7 +5,7 @@
 
 # cLoki
 
-### like Loki, but for Clickhouse.
+### like Loki, but for Clickhouse
 
 ### Documentation
 
