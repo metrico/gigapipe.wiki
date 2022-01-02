@@ -7,6 +7,8 @@
 
 ### like Loki, but for Clickhouse
 
+:fire: cLoki is a _Loki compatible_ **LogQL API** for [ClickHouse](https://clickhouse.com)
+
 ### Documentation
 
 * [ Installation & Usage ](https://github.com/lmangani/cLoki/wiki/Installation-&-Usage)
@@ -24,4 +26,4 @@
 * [ Plugins ](https://github.com/lmangani/cLoki/wiki/LogQL-Plugins)
 
 ### Developers: Join us!
-The cLoki project invites all developers and contributors to join us!
+Are you a Go/NodeJS developer with a passion for ClickHouse and LogQL/MetricsQL/PromQL? [Join us, we're hiring!](mailto:info@qxip.net)
