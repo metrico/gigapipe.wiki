@@ -25,6 +25,8 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 * [x] /api/search/tags
 * [x] /api/search/tag/{tags}/values
 
+--------
+
 ### API Examples
 
 ###### INSERT Labels & Logs
