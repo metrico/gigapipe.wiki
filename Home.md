@@ -22,6 +22,7 @@
 * [ Clickhouse Schema ](https://github.com/lmangani/cLoki/wiki/ClickHouse-Schema)
 * [ Clickhouse Table Queries ](https://github.com/lmangani/cLoki/wiki/ClickHouse-Metrics)
 * [ Telegraf Input ](https://github.com/lmangani/cLoki/wiki/Telegraf-HTTP-Input)
+* [ Plugins ](https://github.com/lmangani/cLoki/wiki/LogQL-Plugins)
 
 ### Developers: Join us!
 The cLoki project invites all developers and contributors to join us!
