@@ -36,7 +36,8 @@ curl -X POST http://localhost:3100/tempo/api/push  -H 'Content-Type: application
 
 
 ### Screenshot
+##### Tempo Spans
 ![image](https://user-images.githubusercontent.com/1423657/147878090-a7630467-433e-4912-a439-602ce719c21d.png)
-
+##### Tempo Logs
 ![image](https://user-images.githubusercontent.com/1423657/147878505-4136912b-e8b4-492d-b98f-7137dfeee015.png)
 
