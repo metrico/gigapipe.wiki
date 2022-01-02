@@ -1,8 +1,7 @@
-<img src="https://prometheus.io/assets/favicons/android-chrome-192x192.png" width=200 /><img src="https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png" width=320 />
+<img src="https://user-images.githubusercontent.com/1423657/147890715-f7d3793f-79fe-47b9-896b-f9b3d8c5bef0.png" />
 
 
-
-## cLoki Ruler / Alert Manager
+## <img src="https://prometheus.io/assets/favicons/android-chrome-192x192.png" width=50 /> cLoki Ruler / Alert Manager
 cLoki v1.3.1+ implements an [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) compatible API to support [Grafana Advanced Alerting](https://grafana.com/docs/grafana/latest/alerting/unified-alerting/alerting-rules/create-cortex-loki-managed-rule/)
 
 The ruler API uses the concept of a "namespace" when creating rule groups. This is a stand-in for the name of the rule file in Prometheus. Rule groups must be named uniquely within a namespace.
