@@ -1,7 +1,8 @@
 <img src='https://user-images.githubusercontent.com/1423657/139434383-98287329-74ce-4061-aabb-a19e500a986c.png' width=250>
 
-# cLoki Tempo
-cLoki offers **experimental** support for the Grafana Tempo API providing span ingestion and querying
+# cLoki Pulse 
+
+**cLoki Pulse** offers **experimental** support for the Grafana Tempo API providing span ingestion and querying
 
 Within cLoki, Tempo Spans/Traces are stored as tagged Logs and are accessible from both **LogQL** and **Tempo** APIs 
 
