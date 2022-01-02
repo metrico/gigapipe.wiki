@@ -6,6 +6,8 @@ cLoki offers **experimental** support for the Grafana Tempo API providing span i
 Within cLoki, Tempo Spans/Traces are stored as tagged Logs and are accessible from both **LogQL** and **Tempo** APIs 
 
 ### Send Spans
+cLoki implements a basic OpenTelemetry receiver API to ingest trace data
+
 ```
 curl -X POST http://localhost:3100/tempo/api/push -H 'Content-Type: application/json' -d '[{
  "id": "1234",
