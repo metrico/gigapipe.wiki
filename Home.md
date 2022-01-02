@@ -11,10 +11,11 @@
 ### Documentation
 
 * [ Installation & Usage ](https://github.com/lmangani/cLoki/wiki/Installation-&-Usage)
+* [ Release Changelog ](https://github.com/lmangani/cLoki/wiki/Changelog)
 * [ Inserting Logs ](https://github.com/lmangani/cLoki/wiki/Inserting-Logs-to-cLoki)
 * [ Supported Queries ](https://github.com/lmangani/cLoki/wiki/LogQL-Supported-Queries)
-* [ Alerting ](https://github.com/lmangani/cLoki/wiki/Ruler---Alerts)
-* [ Changelog ](https://github.com/lmangani/cLoki/wiki/Changelog)
+* [ Alerting Rules ](https://github.com/lmangani/cLoki/wiki/Ruler---Alerts)
+* [ Tracing OTLP ](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing)
 
 ### Advanced Topics
 
