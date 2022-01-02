@@ -12,14 +12,13 @@
 ### Documentation
 
 * [ Installation & Usage ](https://github.com/lmangani/cLoki/wiki/Installation-&-Usage)
-* [ Release Changelog ](https://github.com/lmangani/cLoki/wiki/Changelog)
 * [ Inserting Logs ](https://github.com/lmangani/cLoki/wiki/Inserting-Logs-to-cLoki)
 * [ Supported Queries ](https://github.com/lmangani/cLoki/wiki/LogQL-Supported-Queries)
 * [ Alerting Rules ](https://github.com/lmangani/cLoki/wiki/Ruler---Alerts)
 * [ Tracing OTLP ](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing)
 
 ### Advanced Topics
-
+* [ Release Changelog ](https://github.com/lmangani/cLoki/wiki/Changelog)
 * [ Clickhouse Schema ](https://github.com/lmangani/cLoki/wiki/ClickHouse-Schema)
 * [ Clickhouse Table Queries ](https://github.com/lmangani/cLoki/wiki/ClickHouse-Metrics)
 * [ Telegraf Input ](https://github.com/lmangani/cLoki/wiki/Telegraf-HTTP-Input)
