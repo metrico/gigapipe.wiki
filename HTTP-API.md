@@ -18,6 +18,12 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 * [x] /api/prom/rules/{namespace}
 * [x] /api/prom/rules/{namespace}/{groupName}
 * [x] /api/prom/rules/{namespace}
+#### Tempo _(experimental)_
+* [x] /tempo/api/push
+* [x] /api/v2/spans
+* [x] /api/traces/{traceId}
+* [x] /api/search/tags
+* [x] /api/search/tag/{tags}/values
 
 ### API Examples
 
