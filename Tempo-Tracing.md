@@ -1,0 +1,37 @@
+# cLoki Tempo
+cLoki offers basic support for the Grafana Tempo API providing span ingestion and querying
+
+### Send Spans
+```
+curl -X POST http://localhost:3100/tempo/api/push -H 'Content-Type: application/json' -d '[{
+ "id": "1234",
+ "traceId": "d6e9329d67b6146b",
+ "timestamp": '$(date +%s%N | cut -b1-16)',
+ "duration": 100000,
+ "name": "span from bash!",
+ "tags": {
+    "http.method": "GET",
+    "http.path": "/api"
+  },
+  "localEndpoint": {
+    "serviceName": "shell script"
+  }
+}]'
+```
+```
+curl -X POST http://localhost:3100/tempo/api/push  -H 'Content-Type: application/json' -d '[{
+ "id": "5678",
+ "traceId": "d6e9329d67b6146b",
+ "parentId": "1234",
+ "timestamp": '$(date +%s%N | cut -b1-16)',
+ "duration": 100000,
+ "name": "child span from bash!",
+  "localEndpoint": {
+    "serviceName": "shell script"
+  }
+}]'
+```
+
+
+### Screenshot
+![image](https://user-images.githubusercontent.com/1423657/147878090-a7630467-433e-4912-a439-602ce719c21d.png)
