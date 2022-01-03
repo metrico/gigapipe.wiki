@@ -1,4 +1,4 @@
-<img src="https://user-images.githubusercontent.com/1423657/147890715-f7d3793f-79fe-47b9-896b-f9b3d8c5bef0.png" />
+![image](https://user-images.githubusercontent.com/1423657/147892937-0c72c44d-bab4-4a4c-ab50-dc31056ea31d.png)
 
 
 ## <img src="https://prometheus.io/assets/favicons/android-chrome-192x192.png" width=50 /> cLoki Ruler / Alert Manager
