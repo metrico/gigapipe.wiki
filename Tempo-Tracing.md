@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/1423657/147892937-0c72c44d-bab4-4a4c-ab50-dc31056ea31d.png)
+<img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
 
 # cLoki Pulse 
 
