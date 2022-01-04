@@ -3,6 +3,8 @@
 ## Installation
 This wiki page will help new users install and activate their clickhouse-powered `cLoki` as a service
 
+- For Docker instructions see our included [example](https://github.com/lmangani/cLoki/tree/master/docker) or [minio/s3 example](https://github.com/metrico/cloki-docker-s3)
+
 ### READY
 The following requirements must be in place before proceeding:
 - `clickhouse-server` server w/ authentication
