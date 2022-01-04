@@ -101,5 +101,7 @@ The following events will be pushed:
 ### Example
 Your traces should now be appearing in Grafana as well as cLoki using the `{type="tempo"}` tag
 
-![image](https://user-images.githubusercontent.com/1423657/148109045-62d70a11-58e7-4fc4-a72a-538749baca9e.png)
+![image](https://user-images.githubusercontent.com/1423657/148110064-5fb0da1c-2e0c-45e7-815c-cebabf0c6e84.png)
+
+
 
