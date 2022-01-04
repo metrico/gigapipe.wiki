@@ -78,7 +78,12 @@ SELECT
 FROM system.opentelemetry_span_log
 ```
 
-The following events will be pushed:
+Perform a few queries with tracing enabled:
+```
+clickhouse-client -h 127.0.0.1 --opentelemetry_start_trace_probability=0.1
+```
+
+The following type events will be pushed:
 ```
 {
  traceID: '97a156e95095e0e4c0f0f4dbb921244d',
