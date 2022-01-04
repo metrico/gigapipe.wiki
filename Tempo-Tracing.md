@@ -53,6 +53,9 @@ curl -X POST http://localhost:3100/tempo/api/push  -H 'Content-Type: application
 
 <img src="https://clickhouse.com/images/logo-clickhouse.svg" />
 
+ClickHouse creates trace spans for each query and some of the query execution stages, such as query planning or distributed queries.
+Using MVs the internal spans can be translated to ZipkinV2 JSON and sent to an OTLP collector such as cloki, jaeger or prometheus.
+
 ### Requirements
 - Enable [opentelemetry](https://clickhouse.com/docs/en/operations/opentelemetry/) settings in your ClickHouse `config.xml`
 
