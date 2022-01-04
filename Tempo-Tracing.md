@@ -46,3 +46,57 @@ curl -X POST http://localhost:3100/tempo/api/push  -H 'Content-Type: application
 ##### Tempo Logs
 ![image](https://user-images.githubusercontent.com/1423657/147878505-4136912b-e8b4-492d-b98f-7137dfeee015.png)
 
+
+----------
+
+# ClickHouse Tracing
+
+### Requirements
+- Enable [opentelemetry](https://clickhouse.com/docs/en/operations/opentelemetry/) settings in your ClickHouse `config.xml`
+
+
+### Create Materialized View
+The following MV will push traces to the cloki /tempo API using the ClickHouse **URL engine**
+```
+CREATE MATERIALIZED VIEW default.zipkin_spans
+ENGINE = URL('http://127.0.0.1:3100/tempo/api/push', 'JSONEachRow')
+SETTINGS output_format_json_named_tuples_as_objects = 1,
+    output_format_json_array_of_rows = 1 AS
+SELECT
+    lower(hex(reinterpretAsFixedString(trace_id))) AS traceId,
+    lower(hex(parent_span_id)) AS parentId,
+    lower(hex(span_id)) AS id,
+    operation_name AS name,
+    start_time_us AS timestamp,
+    finish_time_us - start_time_us AS duration,
+    cast(tuple('clickhouse'), 'Tuple(serviceName text)') AS localEndpoint,
+    cast(tuple(
+        attribute.values[indexOf(attribute.names, 'db.statement')]),
+        'Tuple("db.statement" text)') AS tags
+FROM system.opentelemetry_span_log
+```
+
+The following events will be pushed:
+```
+{
+ traceID: '97a156e95095e0e4c0f0f4dbb921244d',
+ spanID: '19ce8d73f029e649',
+ operationName: 'TCPHandler',
+ references: [],
+ startTime: '1641319910142576',
+ startTimeUnixNano: 1641319910142576000,
+ endTimeUnixNano: 1,
+ duration: 12,
+ tags: [ { key: 'db.statement', value: '', type: 'string' } ],
+ logs: [],
+ processID: 'p1',
+ warnings: null,
+ localEndpoint: { serviceName: 'clickhouse' },
+ parentSpanID: '9654a4d5336d4c3e'
+}
+```
+
+### Example
+Your traces should now be appearing in Grafana as well as cLoki using the `{type="tempo"}` tag
+![image](https://user-images.githubusercontent.com/1423657/148109045-62d70a11-58e7-4fc4-a72a-538749baca9e.png)
+
