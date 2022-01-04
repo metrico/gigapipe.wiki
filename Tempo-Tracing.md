@@ -51,6 +51,8 @@ curl -X POST http://localhost:3100/tempo/api/push  -H 'Content-Type: application
 
 # ClickHouse Tracing
 
+<img src="https://clickhouse.com/images/logo-clickhouse.svg" />
+
 ### Requirements
 - Enable [opentelemetry](https://clickhouse.com/docs/en/operations/opentelemetry/) settings in your ClickHouse `config.xml`
 
@@ -98,5 +100,6 @@ The following events will be pushed:
 
 ### Example
 Your traces should now be appearing in Grafana as well as cLoki using the `{type="tempo"}` tag
+
 ![image](https://user-images.githubusercontent.com/1423657/148109045-62d70a11-58e7-4fc4-a72a-538749baca9e.png)
 
