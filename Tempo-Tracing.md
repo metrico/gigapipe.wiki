@@ -78,6 +78,8 @@ SELECT
 FROM system.opentelemetry_span_log
 ```
 
+### Trace Events
+
 Perform a few queries with tracing enabled:
 ```
 clickhouse-client -h 127.0.0.1 --opentelemetry_start_trace_probability=0.1
