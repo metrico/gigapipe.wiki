@@ -14,7 +14,7 @@ curl -X POST http://localhost:3100/tempo/api/push -H 'Content-Type: application/
  "id": "1234",
  "traceId": "d6e9329d67b6146b",
  "timestamp": '$(date +%s%N | cut -b1-16)',
- "duration": 100000,
+ "duration": 1000,
  "name": "span from bash!",
  "tags": {
     "http.method": "GET",
@@ -31,7 +31,7 @@ curl -X POST http://localhost:3100/tempo/api/push  -H 'Content-Type: application
  "traceId": "d6e9329d67b6146b",
  "parentId": "1234",
  "timestamp": '$(date +%s%N | cut -b1-16)',
- "duration": 100000,
+ "duration": 1000,
  "name": "child span from bash!",
   "localEndpoint": {
     "serviceName": "shell script"
