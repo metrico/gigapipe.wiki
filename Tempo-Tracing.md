@@ -6,7 +6,7 @@
 
 Within cLoki, Tempo Spans/Traces are stored as tagged Logs and are accessible from both **LogQL** and **Tempo** APIs 
 
-### Send Spans
+### Send Spans from CURL
 cLoki implements a basic OpenTelemetry/Zipkin JSON receiver API to ingest trace data
 
 ```
@@ -81,7 +81,7 @@ SELECT
 FROM system.opentelemetry_span_log
 ```
 
-### Trace Events
+### Send Spans from ClickHouse
 
 Perform a few queries with tracing enabled:
 ```
