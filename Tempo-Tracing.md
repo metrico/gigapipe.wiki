@@ -108,10 +108,16 @@ The following type events will be pushed:
 }
 ```
 
-### Example
+### Tempo Example
 Your traces should now be appearing in Grafana as well as cLoki using the `{type="tempo"}` tag
 
 ![image](https://user-images.githubusercontent.com/1423657/148110064-5fb0da1c-2e0c-45e7-815c-cebabf0c6e84.png)
 
+### Loki Example
+Since spans are also accessible as JSON Logs they can be used to power dashboard widgets through Loki datasources:
 
+```
+avg_over_time({traceId="a4040431298188d3c47a335f656f2350"} | json | unwrap duration[1s]) by (serviceName, operationName)
+```
+![image](https://user-images.githubusercontent.com/1423657/148113350-af47d18e-dd59-4358-bbab-017fe2ca3cd8.png)
 
