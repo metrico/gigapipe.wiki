@@ -61,6 +61,11 @@ Using MVs the internal spans can be translated to ZipkinV2 JSON and sent to an O
 
 
 ### Create Materialized View
+Enable tracing as you login with the clickhouse-client (Value between 0 (turned off) and 1 (100% of queries create trace))
+```
+clickhouse-client -h 127.0.0.1 --opentelemetry_start_trace_probability=0.1
+```
+
 The following MV will push traces to the cloki /tempo API using the ClickHouse **URL engine**
 ```
 CREATE MATERIALIZED VIEW default.zipkin_spans
