@@ -114,6 +114,15 @@ The following type events will be pushed:
 ```
 
 ### Tempo Example
+
+#### Derived Fields Setup
+
+To setup a cloki datasource to interact between Tempo and cLoki search please modify the datasource in Grafana and add the below derived field settings:
+
+![Derived Field Settings](https://user-images.githubusercontent.com/5729042/148595629-1ee692ae-ea6c-439c-acbf-9b76fdbbe901.png)
+
+#### See it in action
+
 Your traces should now be appearing in Grafana as well as cLoki using the `{type="tempo"}` tag
 
 ![image](https://user-images.githubusercontent.com/1423657/148110064-5fb0da1c-2e0c-45e7-815c-cebabf0c6e84.png)
