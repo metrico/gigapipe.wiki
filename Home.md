@@ -24,5 +24,11 @@
 * [ Telegraf Input ](https://github.com/lmangani/cLoki/wiki/Telegraf-HTTP-Input)
 * [ Plugins ](https://github.com/lmangani/cLoki/wiki/LogQL-Plugins)
 
+### Links
+* [ S3/MINIO Storage ](https://github.com/metrico/cloki-docker-s3)
+* [ cLoki on K8s ](https://github.com/metrico/cloki-k8s)
+* [ Canary Docker ](https://github.com/metrico/cloki-docker-canary)
+
+
 ### Developers: Join us!
 Are you a Go/NodeJS developer with a passion for ClickHouse and LogQL/MetricsQL/PromQL? [Join us, we're hiring!](mailto:info@qxip.net)
