@@ -24,10 +24,10 @@
 * [ Telegraf Input ](https://github.com/lmangani/cLoki/wiki/Telegraf-HTTP-Input)
 * [ Plugins ](https://github.com/lmangani/cLoki/wiki/LogQL-Plugins)
 
-### Links
-* [ S3/MINIO Storage ](https://github.com/metrico/cloki-docker-s3)
-* [ cLoki on K8s ](https://github.com/metrico/cloki-k8s)
-* [ Canary Docker ](https://github.com/metrico/cloki-docker-canary)
+### Examples
+* [ cLoki w/ S3/MINIO](https://github.com/metrico/cloki-docker-s3)
+* [ cLoki w/ K8s ](https://github.com/metrico/cloki-k8s)
+* [ cLoki Canary ](https://github.com/metrico/cloki-docker-canary)
 
 
 ### Developers: Join us!
