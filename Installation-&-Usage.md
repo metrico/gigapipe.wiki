@@ -64,6 +64,7 @@ Your `cloki` instance should now be running, ready to write/read logs or access 
 - Connect cLoki to Grafana using the native [Loki Datasource](https://grafana.com/docs/loki/latest/getting-started/grafana/)
 - Insert logs using [pastash](https://github.com/sipcapture/paStash/wiki/Example:-Loki)
 - Start using [LogQL](https://github.com/lmangani/cLoki/wiki/LogQL-for-Beginners)
+- Configure [Alerting Rules](https://github.com/lmangani/cLoki/wiki/Ruler---Alerts)
 - Generate [Timeseries from any table](https://github.com/lmangani/cLoki#timeseries)
 
 
