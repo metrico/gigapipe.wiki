@@ -1,3 +1,7 @@
+<img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
+
+# LogQL: Supported Queries
+
 ## Log Stream Selector
 `{label_1 = "value1", label2 =~ ".+value[2-3]"}`
 
