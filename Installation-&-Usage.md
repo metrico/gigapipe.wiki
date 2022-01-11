@@ -28,7 +28,7 @@ Alternatively, cloki instances can be initiated and managed using pm2 ecosystem 
 module.exports = {
   apps : [{
     name   : "cloki_custom",
-    script : " cd $(dirname $(readlink -f `which cloki`)) && ./cloki.js",
+    script : "cd $(dirname $(readlink -f `which cloki`)) && ./cloki.js",
     env: {
       "UUID": "cloki_custom",
       "CLICKHOUSE_SERVER": "localhost",
