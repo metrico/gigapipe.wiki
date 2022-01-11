@@ -7,7 +7,7 @@
 
 ### like Loki, but for Clickhouse
 
-:fire: cLoki is a _Loki compatible_ **LogQL API** for [ClickHouse](https://clickhouse.com)
+:fire: cLoki is a _Loki compatible_ **LogQL & Tempo API** for [ClickHouse](https://clickhouse.com)
 
 ### Documentation
 
