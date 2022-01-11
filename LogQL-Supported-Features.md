@@ -1,3 +1,5 @@
+<img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
+
 # LogQL: Log Query Language
 
 [LogQL](https://grafana.com/docs/loki/latest/logql/) is a PromQL-inspired query language implemented by Loki.
