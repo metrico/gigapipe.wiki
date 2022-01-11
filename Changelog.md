@@ -1,3 +1,8 @@
+### v1.3.5
+
+#### What's changed
+* Tempo API support has been added (see [Tempo Tracing](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing) for more details)
+
 ### v1.3.2
 
 #### What's changed
@@ -13,24 +18,19 @@
 #### What's changed
 * Added Loki syntax "{{.property}}" support behind ```LINE_FMT=go_native``` flag
 
+### Past Releases
+
 ### v1.2.0
 
-#### What's changed
 * go native line_format support added 
 
 ### v1.1.21
 
-#### What's Changed
 * Node clickhouse sql module support added
 
 ### v1.1.20
 
-#### What's Changed
 * Added logfmt parsing
-
-
-
-### Past Releases
 
 ### v1.1.19
 
