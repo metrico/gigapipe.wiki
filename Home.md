@@ -13,9 +13,9 @@
 
 * [ Installation & Usage ](https://github.com/lmangani/cLoki/wiki/Installation-&-Usage)
 * [ Inserting Logs ](https://github.com/lmangani/cLoki/wiki/Inserting-Logs-to-cLoki)
+* [ Inserting Tracing Spans ](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing)
 * [ Supported Queries ](https://github.com/lmangani/cLoki/wiki/LogQL-Supported-Queries)
 * [ Alerting Rules ](https://github.com/lmangani/cLoki/wiki/Ruler---Alerts)
-* [ Tracing OTLP ](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing)
 
 ### Advanced Topics
 * [ Release Changelog ](https://github.com/lmangani/cLoki/wiki/Changelog)
