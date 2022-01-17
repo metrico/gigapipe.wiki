@@ -1,3 +1,8 @@
+### v1.3.8
+
+#### What's changed
+* CORS friendly responses added
+
 ### v1.3.5
 
 #### What's changed
