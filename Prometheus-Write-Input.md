@@ -20,7 +20,7 @@ promremote -t=__name__:foo_bar -t=biz:baz -d=now,1415.92
 ### Usage
 
 #### Write
-Store data from Prometheus instances using the `/api/v1/write` [remote_write storage API](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations)
+Store data from Prometheus instances using the [remote_write API](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations)
 
 ```
 # Remote write configuration
