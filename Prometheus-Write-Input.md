@@ -20,7 +20,7 @@ promremote -t=__name__:foo_bar -t=biz:baz -d=now,1415.92
 ### Usage
 
 #### Write
-Store data from Prometheus instances using the `/api/v1/write` endpoint for [remote_write storage API](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations) and remote storage protocol.
+Store data from Prometheus instances using the `/api/v1/write` [remote_write storage API](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations)
 
 #### Read
 Stored Metrics can be accessed using the cloki _(unwrap_value)_ function 
