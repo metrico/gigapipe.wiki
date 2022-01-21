@@ -10,8 +10,19 @@
 
 ![image](https://user-images.githubusercontent.com/1423657/150554482-988b5ccf-225c-4919-bc31-6fa18bef6f53.png)
 
+### Testing
+
+Use the [promremote](https://github.com/m3dbx/prometheus_remote_client_golang) client to test the input.
+```
+promremote -t=__name__:foo_bar -t=biz:baz -d=now,1415.92
+```
+
 ### Usage
 
+#### Write
+Store data from Prometheus instances using the `/api/v1/write` endpoint for [remote_write storage API](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations) and remote storage protocol.
+
+#### Read
 Stored Metrics can be accessed using the cloki _(unwrap_value)_ function 
 
 ![image](https://user-images.githubusercontent.com/1423657/150602556-2306aebc-3d5c-4226-af85-ed3614798222.png)
