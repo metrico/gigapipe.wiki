@@ -1,3 +1,8 @@
+### v1.3.9
+
+#### What's changed
+* Added support for Prometheus Remote Write API 
+
 ### v1.3.8
 
 #### What's changed
@@ -13,17 +18,17 @@
 #### What's changed
 * CLIQL support for alerting improved
 
+***
+
+### Past Releases
+
 ### v1.3.1
 
-#### What's changed
 * Alertman Support, Grafana Advanced Alerting Support added
 
 ### v1.3.0
 
-#### What's changed
 * Added Loki syntax "{{.property}}" support behind ```LINE_FMT=go_native``` flag
-
-### Past Releases
 
 ### v1.2.0
 
