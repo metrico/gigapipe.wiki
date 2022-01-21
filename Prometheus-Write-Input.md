@@ -22,7 +22,13 @@ promremote -t=__name__:foo_bar -t=biz:baz -d=now,1415.92
 #### Write
 Store data from Prometheus instances using the `/api/v1/write` [remote_write storage API](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations)
 
+```
+# Remote write configuration
+remote_write:
+  - url: "http://cloki:3100/api/v1/write"
+```
+
 #### Read
-Stored Metrics can be accessed using the cloki _(unwrap_value)_ function 
+Stored Metrics can be accessed using the cloki _(unwrap_value)_ function. PromQL support is in our roadmap.
 
 ![image](https://user-images.githubusercontent.com/1423657/150602556-2306aebc-3d5c-4226-af85-ed3614798222.png)
