@@ -1,16 +1,16 @@
 <img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
 
-## CLOKI HTTP API
+# CLOKI HTTP API
 
 cLoki API Functions are loosely implemented as documented by the Loki API reference.
 
 #### LogQL
-* [x] /loki/api/v1/push
-* [x] /loki/api/v1/query
-* [x] /loki/api/v1/query_range
-* [x] /loki/api/v1/label
-* [x] /loki/api/v1/label/_name_/values
-* [x] /loki/api/v1/tail
+* [x] [/loki/api/v1/push](#lokiapiv1push)
+* [x] [/loki/api/v1/query](#lokiapiv1query)
+* [x] [/loki/api/v1/query_range](#lokiapiv1query_range)
+* [x] [/loki/api/v1/label](#lokiapiv1label)
+* [x] [/loki/api/v1/label/_name_/values](#lokiapiv1labelnamevalues)
+* [x] [/loki/api/v1/tail](#lokiapiv1tail)
 * [x] /hello 
 * [x] /ready
 #### Alertmanager
@@ -28,7 +28,191 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 * [x] /api/search/tag/{tags}/values
 
 
-### API Examples
+## API Detail
+
+
+### /loki/api/v1/push
+
+#### Method: 
+```POST```
+
+#### Content-Type: 
+```application/x-protobuf ``` (snappy compressed) or ```application/json```
+
+#### Data Format: 
+```json
+{
+  "streams": [
+    {
+      "stream": {
+        "label": "value"
+      },
+      "values": [
+          [ "<unix epoch in nanoseconds>", "<log line>" ],
+          [ "<unix epoch in nanoseconds>", "<log line>" ]
+      ]
+    }
+  ]
+}
+```
+
+***
+
+### /loki/api/v1/query
+
+#### Method: 
+```GET```
+
+#### URL Query Parameters:
+* ```query``` : The LogQL query
+* ```limit``` : Limit of returned lines
+* ```time``` : Nanosecond Unix Epoch evaluation time, Default is **Now**
+* ```direction``` : Determines sort order of logs. Either ```forward``` or ```backward```. Default is ```backward```
+
+#### Response Format: 
+```json
+{
+  "status": "success",
+  "data": {
+    "resultType": "stream",
+    "result": {
+      "stream": {
+        "labelKey" : "labelValue",
+        ...
+      },
+      "values": [
+        [ 
+          "<string: nanosecond unix epoch>",
+          "<string: log line>"
+        ],
+        ...
+      ]
+    }
+  }
+}
+```
+
+***
+### /loki/api/v1/query_range
+
+#### Method: 
+```GET```
+
+#### URL Query Parameters:
+* ```query``` : The LogQL query
+* ```limit``` : Limit of returned lines
+* ```start``` : The start time for the query as a nanosecond Unix epoch. Defaults to one hour ago
+* ```end``` : The end time for the query as a nanosecond Unix epoch. Defaults to now
+* ```step``` : Resolution step width in either a duration [1s, 5s, 5m etc] or number of seconds 
+* ```direction``` : Determines sort order of logs. Either ```forward``` or ```backward```. Default is ```backward```
+
+#### Response Format: 
+```json
+{
+  "status": "success",
+  "data": {
+    "resultType": "stream",
+    "result": {
+      "stream": {
+        "labelKey" : "labelValue",
+        ...
+      },
+      "values": [
+        [ 
+          "<string: nanosecond unix epoch>",
+          "<string: log line>"
+        ],
+        ...
+      ]
+    }
+  }
+}
+```
+
+***
+### /loki/api/v1/label 
+
+#### Method: 
+```GET```
+
+#### URL Query Parameters:
+* ```start``` : The start time for the query as a nanosecond Unix epoch. Defaults to 6 hours ago
+* ```end``` : The end time for the query as a nanosecond Unix epoch. Defaults to now
+
+#### Response Format: 
+```json
+{
+  "status": "success",
+  "data": [
+    "labelKey",
+    ...
+  ]
+}
+```
+
+***
+### /loki/api/v1/label/__name__/values
+
+#### Method: 
+```GET```
+
+#### URL Query Parameters:
+* ```name``` : Replace name in url with labelKey
+* ```start``` : The start time for the query as a nanosecond Unix epoch. Defaults to 6 hours ago
+* ```end``` : The end time for the query as a nanosecond Unix epoch. Defaults to now
+
+#### Response Format: 
+```json
+{
+  "status": "success",
+  "data": [
+    "labelValue",
+    ...
+  ]
+}
+```
+
+***
+### /loki/api/v1/tail
+
+#### Method: 
+```GET```
+
+#### URL Query Parameters:
+* ```query``` : The LogQL query
+* ```delay_for``` : The number of seconds to delay retrieving logs to let slow loggers catch up. Defaults to 0 and cannot be larger than 5
+* ```limit``` : Limit of returned lines
+* ```start``` : The start time for the query as a nanosecond Unix epoch. Defaults to one hour ago
+
+**Note: ** The Tail API endpoint is a Websocket endpoint. It will stream results in below format.
+
+
+#### Response Format (streamed): 
+```json
+{
+  "status": "success",
+  "data": {
+    "resultType": "stream",
+    "result": {
+      "stream": {
+        "labelKey" : "labelValue",
+        ...
+      },
+      "values": [
+        [ 
+          "<string: nanosecond unix epoch>",
+          "<string: log line>"
+        ],
+        ...
+      ]
+    }
+  }
+}
+```
+
+***
+
+## API Examples
 
 ###### INSERT Labels & Logs
 
