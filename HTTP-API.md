@@ -33,13 +33,13 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 
 ### /loki/api/v1/push
 
-#### Method: 
+#### Method 
 ```POST```
 
-#### Content-Type: 
+#### Content-Type
 ```application/x-protobuf ``` (snappy compressed) or ```application/json```
 
-#### Data Format: 
+#### Data Format
 ```json
 {
   "streams": [
@@ -60,16 +60,16 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 
 ### /loki/api/v1/query
 
-#### Method: 
+#### Method
 ```GET```
 
-#### URL Query Parameters:
+#### URL Query Parameters
 * ```query``` : The LogQL query
 * ```limit``` : Limit of returned lines
 * ```time``` : Nanosecond Unix Epoch evaluation time, Default is **Now**
 * ```direction``` : Determines sort order of logs. Either ```forward``` or ```backward```. Default is ```backward```
 
-#### Response Format: 
+#### Response Format
 ```json
 {
   "status": "success",
@@ -95,10 +95,10 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 ***
 ### /loki/api/v1/query_range
 
-#### Method: 
+#### Method
 ```GET```
 
-#### URL Query Parameters:
+#### URL Query Parameters
 * ```query``` : The LogQL query
 * ```limit``` : Limit of returned lines
 * ```start``` : The start time for the query as a nanosecond Unix epoch. Defaults to one hour ago
@@ -106,7 +106,7 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 * ```step``` : Resolution step width in either a duration [1s, 5s, 5m etc] or number of seconds 
 * ```direction``` : Determines sort order of logs. Either ```forward``` or ```backward```. Default is ```backward```
 
-#### Response Format: 
+#### Response Format
 ```json
 {
   "status": "success",
@@ -132,14 +132,14 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 ***
 ### /loki/api/v1/label 
 
-#### Method: 
+#### Method
 ```GET```
 
-#### URL Query Parameters:
+#### URL Query Parameters
 * ```start``` : The start time for the query as a nanosecond Unix epoch. Defaults to 6 hours ago
 * ```end``` : The end time for the query as a nanosecond Unix epoch. Defaults to now
 
-#### Response Format: 
+#### Response Format
 ```json
 {
   "status": "success",
@@ -153,15 +153,15 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 ***
 ### /loki/api/v1/label/__name__/values
 
-#### Method: 
+#### Method
 ```GET```
 
-#### URL Query Parameters:
+#### URL Query Parameters
 * ```name``` : Replace name in url with labelKey
 * ```start``` : The start time for the query as a nanosecond Unix epoch. Defaults to 6 hours ago
 * ```end``` : The end time for the query as a nanosecond Unix epoch. Defaults to now
 
-#### Response Format: 
+#### Response Format
 ```json
 {
   "status": "success",
@@ -175,10 +175,10 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 ***
 ### /loki/api/v1/tail
 
-#### Method: 
+#### Method
 ```GET```
 
-#### URL Query Parameters:
+#### URL Query Parameters
 * ```query``` : The LogQL query
 * ```delay_for``` : The number of seconds to delay retrieving logs to let slow loggers catch up. Defaults to 0 and cannot be larger than 5
 * ```limit``` : Limit of returned lines
@@ -187,7 +187,7 @@ cLoki API Functions are loosely implemented as documented by the Loki API refere
 **Note: ** The Tail API endpoint is a Websocket endpoint. It will stream results in below format.
 
 
-#### Response Format (streamed): 
+#### Response Format (streamed)
 ```json
 {
   "status": "success",
