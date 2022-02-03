@@ -1,3 +1,10 @@
+### v1.3.12
+
+#### What's changed
+* Better Error Handling for CLIQL requests
+* Fixed Memory Overflow Issues
+* Added Crypto Method for Watcher MV names (UUID)
+
 ### v1.3.9
 
 #### What's changed
@@ -13,14 +20,13 @@
 #### What's changed
 * Tempo API support has been added (see [Tempo Tracing](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing) for more details)
 
-### v1.3.2
-
-#### What's changed
-* CLIQL support for alerting improved
-
 ***
 
 ### Past Releases
+
+### v1.3.2
+
+* CLIQL support for alerting improved
 
 ### v1.3.1
 
