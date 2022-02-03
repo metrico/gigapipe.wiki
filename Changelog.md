@@ -1,9 +1,10 @@
-### v1.3.12
+### v1.3.13
 
 #### What's changed
 * Better Error Handling for CLIQL requests
 * Fixed Memory Overflow Issues
 * Added Crypto Method for Watcher MV names (UUID)
+* Added a Global CORS handler for API consumption
 
 ### v1.3.9
 
