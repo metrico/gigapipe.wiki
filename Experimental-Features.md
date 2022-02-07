@@ -9,3 +9,10 @@ To enable experimental features, set the `EXPERIMENTAL` ENV variable upon execut
 ###### Features
 
 * [LIVE VIEW](https://clickhouse.com/docs/en/sql-reference/statements/create/view/#live-view) for /tail API
+
+## Experimental Features without a flag
+
+The following endpoint is enabled, but is still experimental.
+
+[Insert Metrics](https://github.com/lmangani/cLoki/wiki/HTTP-API#insert-labels--metrics-experimental)
+
