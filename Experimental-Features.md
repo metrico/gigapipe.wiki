@@ -14,5 +14,5 @@ To enable experimental features, set the `EXPERIMENTAL` ENV variable upon execut
 
 The following endpoint is enabled, but is still experimental.
 
-[Insert Metrics](https://github.com/lmangani/cLoki/wiki/HTTP-API#insert-labels--metrics-experimental)
+* [Insert Metrics](https://github.com/lmangani/cLoki/wiki/HTTP-API#insert-labels--metrics-experimental)
 
