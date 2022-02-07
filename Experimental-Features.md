@@ -8,4 +8,4 @@ To enable experimental features, set the `EXPERIMENTAL` ENV variable upon execut
 
 ###### Features
 
-* LIVE VIEW for /tail API
+* [LIVE VIEW](https://clickhouse.com/docs/en/sql-reference/statements/create/view/#live-view) for /tail API
