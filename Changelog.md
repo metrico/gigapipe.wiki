@@ -1,3 +1,11 @@
+### v1.3.24
+
+#### What's changed
+* Protobuf Inserts Issue [#104](https://github.com/lmangani/cLoki/issues/104) resolved
+* Added Structure to allow using [cloki-view](https://github.com/metrico/cloki-view) by simply adding distribution folder
+* Added Logging Library for LOG_LEVEL settings (debug, info, trace, warn, error, fatal) see [here](https://github.com/pinojs/pino)
+* Added optional xxhash64 function for Fingerprinting to avoid collisions (Issue [#113](https://github.com/lmangani/cLoki/issues/113))
+
 ### v1.3.13
 
 #### What's changed
@@ -16,14 +24,13 @@
 #### What's changed
 * CORS friendly responses added
 
-### v1.3.5
-
-#### What's changed
-* Tempo API support has been added (see [Tempo Tracing](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing) for more details)
-
 ***
 
 ### Past Releases
+
+### v1.3.5
+
+* Tempo API support has been added (see [Tempo Tracing](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing) for more details)
 
 ### v1.3.2
 
