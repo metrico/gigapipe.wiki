@@ -1,3 +1,11 @@
+### v1.3.26
+
+#### What's changed
+
+* Removed Vulnerabilities across Dependencies for a clean installation
+* Updated Samples Tables across Version (new default)
+* Additional Security fixes
+
 ### v1.3.24
 
 #### What's changed
@@ -14,19 +22,17 @@
 * Added Crypto Method for Watcher MV names (UUID)
 * Added a Global CORS handler for API consumption
 
+***
+
+### Past Releases
+
 ### v1.3.9
 
-#### What's changed
 * Added support for Prometheus Remote Write API 
 
 ### v1.3.8
 
-#### What's changed
 * CORS friendly responses added
-
-***
-
-### Past Releases
 
 ### v1.3.5
 
