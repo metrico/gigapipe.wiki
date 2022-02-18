@@ -28,11 +28,11 @@ USE cloki;
 * Migrate past data from ```samples_v2``` and ```samples``` tables with the below commands
 
 ```bash
-INSERT INTO samples_v3 (fingerprint, timestamp_ms, value, string) SELECT fingerprint, timestamp_ms * 1000000 as timestamp_ms, value, string from samples_v2
+INSERT INTO samples_v3 (fingerprint, timestamp_ns, value, string) SELECT fingerprint, timestamp_ms * 1000000 as timestamp_ms, value, string from samples_v2
 ```
 
 ```bash
-INSERT INTO samples_v3 (fingerprint, timestamp_ms, value, string) SELECT fingerprint, timestamp_ms * 1000000 as timestamp_ms, value, string from samples
+INSERT INTO samples_v3 (fingerprint, timestamp_ns, value, string) SELECT fingerprint, timestamp_ms * 1000000 as timestamp_ms, value, string from samples
 ```
 
 * After successful completion of the INSERT into samples_v3, you delete the old tables via
