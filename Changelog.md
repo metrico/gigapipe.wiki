@@ -1,3 +1,9 @@
+### v2.0.0
+
+#### What's changed
+
+* Changed Timestamps from milliseconds to nanoseconds across all tables and ingestions (see [here](https://github.com/lmangani/cLoki/wiki/Upgrade) for Migrating your old data)
+
 ### v1.3.27
 
 #### What's changed
