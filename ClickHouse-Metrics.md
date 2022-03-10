@@ -60,16 +60,16 @@ The results are formatted emulating the loki matrix format for tagged timeseries
 
 When dealing with tables with no timestamp or timefield columns, use the following reference for single point queries:
 
-<pre>
+```
 clickhouse({ 
-  db="<b>system</b>", 
-  table="<b>disks</b>", 
-  tag="<b>name</b>", 
+  db="system", 
+  table="disks", 
+  tag="name", 
   metric="avg((total_space-free_space)/total_space*100)", 
   where="((total_space-free_space)/total_space*100) < 50", 
-  timefield="<b>false</b>"
+  timefield="false"
 })
-</pre>
+```
 
 <img src="https://user-images.githubusercontent.com/1423657/147689245-8ebe63af-da25-4ffa-9748-f78d1337357c.png" width=600>
 
