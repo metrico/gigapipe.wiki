@@ -61,6 +61,8 @@ pm2 startup
 ### GO
 Your `cloki` instance should now be running, ready to write/read logs or access any clickhouse table for metrics
 
+- Query cLoki using the [Integrated View UI](https://github.com/metrico/cloki-view) using your browser
+- Query cLoki using the [vLogQL CLI](https://github.com/lmangani/vLogQL) using your console
 - Connect cLoki to Grafana using the native [Loki Datasource](https://grafana.com/docs/loki/latest/getting-started/grafana/)
 - Insert logs using [any supported Agent](https://github.com/lmangani/cLoki/wiki/Inserting-Logs-to-cLoki)
 - Start using [LogQL](https://github.com/lmangani/cLoki/wiki/LogQL-for-Beginners)
