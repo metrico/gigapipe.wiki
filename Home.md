@@ -9,9 +9,10 @@
 
 :fire: cLoki is a _Loki compatible_ **LogQL & Tempo API** for [ClickHouse](https://clickhouse.com)
 
-### Version 2 is out!!
+### Version 2.x
 
-We proudly announce Version 2. Some of the major improvements affect the sample table schema, please be sure to check out the [Migration article](https://github.com/lmangani/cLoki/wiki/Upgrade) to keep your data flowing even more accurate with nanosecond timestamps.
+We proudly announce release of cLoki version 2.x <br>
+Some of the major improvements affect the sample table schema, please be sure to check out the [Migration article](https://github.com/lmangani/cLoki/wiki/Upgrade) to keep your data flowing even more accurate with nanosecond timestamps.
 
 ### Documentation
 
