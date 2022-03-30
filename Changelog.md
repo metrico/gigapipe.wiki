@@ -1,3 +1,10 @@
+### v2.0.16
+
+#### What's changed
+
+* Added deterministic labels to keep fingerprints from 'duplicating'
+* cloki-view updated see here for details: [CLoki View](https://github.com/metrico/cloki-view)
+
 ### v2.0.1
 
 #### What's changed
@@ -22,17 +29,16 @@
 * Added Logging Library for LOG_LEVEL settings (debug, info, trace, warn, error, fatal) see [here](https://github.com/pinojs/pino)
 * Added optional xxhash64 function for Fingerprinting to avoid collisions (Issue [#113](https://github.com/lmangani/cLoki/issues/113))
 
+***
+
+### Past Releases
+
 ### v1.3.13
 
-#### What's changed
 * Better Error Handling for CLIQL requests
 * Fixed Memory Overflow Issues
 * Added Crypto Method for Watcher MV names (UUID)
 * Added a Global CORS handler for API consumption
-
-***
-
-### Past Releases
 
 ### v1.3.9
 
