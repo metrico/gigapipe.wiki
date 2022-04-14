@@ -95,4 +95,12 @@ NOTES:
 
 `{label1="val1"} | json | line_format "{{int_val}} / 2 = {{ divide int_val 2}}"`
 
-## Labels Format Expression is upcoming
+## Metrics Queries
+
+If you used ['Insert Metrics API'](https://github.com/lmangani/cLoki/wiki/HTTP-API#insert-labels--metrics-experimental) to insert metrics.
+
+Use unwrap_value to unwrap the metric value directly from a metric stream.
+
+* Average of a metric over 1m periods
+
+`avg_over_time(rate({label1="val1"} | unwrap_value [1m]))`
