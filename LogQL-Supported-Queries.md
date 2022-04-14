@@ -103,4 +103,4 @@ Use unwrap_value to unwrap the metric value directly from a metric stream.
 
 * Average of a metric over 1m periods
 
-`avg_over_time(rate({label1="val1"} | unwrap_value [1m]))`
+`avg_over_time({label1="val1"} | unwrap_value [1m])`
