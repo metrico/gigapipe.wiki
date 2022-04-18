@@ -3,14 +3,26 @@
 ## Installation
 This wiki page will help new users install and activate their clickhouse-powered `cLoki` as a service
 
-- For Docker instructions see our included [example](https://github.com/lmangani/cLoki/tree/master/docker) or [minio/s3 example](https://github.com/metrico/cloki-docker-s3)
+### Docker
+If you use Docker, just add our container to your stack and send traffic. cLoki instances are stateless and load-balancer friendly.
 
-### READY
+```
+cloki:
+    image: qxip/cloki:latest
+    ports:
+      - "3100:3100"
+    environment:
+      - CLICKHOUSE_SERVER=http://user:pass@clickhouse:8123
+```
+- For Docker extended instructions see our included [example](https://github.com/lmangani/cLoki/tree/master/docker) or [minio/s3 example](https://github.com/metrico/cloki-docker-s3)
+
+### Manual
+#### READY
 The following requirements must be in place before proceeding:
 - `clickhouse-server` server w/ HTTP + authentication
 - `nodejs` 14.x or 16.x w/ `npm` installed
 
-### SET
+#### SET
 Install `cloki` and `pm2` using `npm`
 ```bash
 sudo npm install -g cloki pm2
@@ -61,10 +73,10 @@ pm2 startup
 ### GO
 Your `cloki` instance should now be running, ready to write/read logs or access any clickhouse table for metrics
 
+- Insert logs using [any supported Agent](https://github.com/lmangani/cLoki/wiki/Inserting-Logs-to-cLoki)
 - Query cLoki using the [Integrated View UI](https://github.com/metrico/cloki-view) using your browser
 - Query cLoki using the [vLogQL CLI](https://github.com/lmangani/vLogQL) using your console
 - Connect cLoki to Grafana using the native [Loki Datasource](https://grafana.com/docs/loki/latest/getting-started/grafana/)
-- Insert logs using [any supported Agent](https://github.com/lmangani/cLoki/wiki/Inserting-Logs-to-cLoki)
 - Start using [LogQL](https://github.com/lmangani/cLoki/wiki/LogQL-for-Beginners)
 - Configure [Alerting Rules](https://github.com/lmangani/cLoki/wiki/Ruler---Alerts)
 - Generate [Timeseries from any table](https://github.com/lmangani/cLoki#timeseries)
