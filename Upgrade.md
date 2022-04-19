@@ -9,7 +9,7 @@
 
 #### 1.x to 2.x
 
-Version 2 introduces breaking changes to the samples table. CLoki will create a new samples table to support the new schema, however data that has previously been written will not be available via the API until the data is updated.
+Version 2 introduces breaking changes to the samples table. CLoki will create a new samples table to support the new schema, the data that has previously been written will still be available, but with a slightly slower performance.
 
 To migrate the data after cloki v2.x has been installed and run, please follow below steps:
 
