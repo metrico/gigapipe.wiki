@@ -7,12 +7,12 @@
 
 ### Major Upgrades
 
-#### 2.x to 3.x
+#### 2.0.X to 2.1.X
 
-Version 3 introduces performance improvements via a new data schema. cLoki will create new sample tables for fresh data. Previous data will remain accessible read-only through the older tables. We recommend (if you can) to migrate your data using below process.
+Version 2.1.X introduces performance improvements via a new data schema. cLoki will create new sample tables for fresh data. Previous data will remain accessible read-only through the older tables. We recommend (if you can) to migrate your data using below process.
 You need to start your cloki with the new version installed to create the necessary tables for the migration to succeed.
 
-It is **not** recommended to update directly from 1.X to 3.X, but rather update data incrementally.
+It is **not** recommended to update directly from 1.X to 2.1.X, but rather update data incrementally.
 
 ## Index all the fingerprints to `time_series_gin`
 ```
