@@ -63,7 +63,9 @@ Using MVs the internal spans can be translated to ZipkinV2 JSON and sent to an O
 ### Create Materialized View
 Enable tracing as you login with the clickhouse-client (Value between 0 (turned off) and 1 (100% of queries create trace))
 ```
-clickhouse-client -h 127.0.0.1 --opentelemetry_start_trace_probability=0.1
+clickhouse-client -h 127.0.0.1 --opentelemetry_start_trace_probability=0.1 --query_id "a0c9f73a1c684e0ce66333477a3841bf-200" --query "select 1"
+clickhouse-client -h 127.0.0.1 --query "system flush logs"
+
 ```
 
 The following MV will push traces to the cloki /tempo API using the ClickHouse **URL engine**
