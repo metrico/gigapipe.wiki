@@ -114,6 +114,25 @@ pastash:
       - /var/log:/var/log:ro
 ```
 
+Sending docker logs to cLoki is as simple as configuring a logging driver:
+```
+version: "3.4"
+
+services:
+  my-nginx-service:
+    image: nginx
+    container_name: my-nginx-service
+    ports:
+      - 8000:80
+    environment:
+      - FOO=bar
+    logging:
+      driver: loki
+      options:
+        loki-url: http://localhost:3100/loki/api/v1/push
+        loki-external-labels: job=dockerlogs,owner=ruan,environment=development
+```
+
 ### Documentation
 Please consult the [paStash Wiki](https://github.com/sipcapture/paStash/wiki) for additional documentation and examples
 
