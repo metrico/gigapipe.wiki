@@ -16,4 +16,5 @@ The following endpoint is enabled, but is still experimental.
 
 * [Insert Metrics](https://github.com/lmangani/cLoki/wiki/HTTP-API#insert-labels--metrics-experimental)
 * [Tempo API](https://github.com/lmangani/cLoki/wiki/Tempo-Tracing)
+* Elastic Ingestion APIs
 
