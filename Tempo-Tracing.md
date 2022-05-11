@@ -93,7 +93,7 @@ clickhouse-client -h 127.0.0.1 --query "system flush logs"
 
 The following type events will be pushed:
 ```
-{
+[{
  traceID: '97a156e95095e0e4c0f0f4dbb921244d',
  spanID: '19ce8d73f029e649',
  operationName: 'TCPHandler',
@@ -108,7 +108,7 @@ The following type events will be pushed:
  warnings: null,
  localEndpoint: { serviceName: 'clickhouse' },
  parentSpanID: '9654a4d5336d4c3e'
-}
+}]
 ```
 
 ### Tempo Example
