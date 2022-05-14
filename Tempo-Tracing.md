@@ -6,8 +6,17 @@
 
 Within cLoki, Tempo Spans/Traces are stored as tagged Logs and are accessible from both **LogQL** and **Tempo** APIs 
 
-### Send Spans from CURL
-cLoki implements a basic OpenTelemetry/Zipkin JSON receiver API to ingest trace data
+
+### Send Spans
+cLoki implements a basic [Zipkin](https://zipkin.io/) receiver json/http API endpoint to ingest tracing data.
+
+For advanced usecases, please ingest using the [uptrace](https://uptrace.dev) API integration.
+
+#### Send Spans using [opentelemetry-js](https://github.com/open-telemetry/opentelemetry-js)
+
+- [zipkin sender](https://github.com/open-telemetry/opentelemetry-js/blob/main/examples/tracer-web/examples/zipkin/index.js)
+
+#### Send Spans using CURL
 
 ```
 curl -X POST http://localhost:3100/tempo/api/push -H 'Content-Type: application/json' -d '[{
