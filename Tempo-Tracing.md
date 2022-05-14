@@ -1,8 +1,8 @@
 <img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
 
-# cLoki UpTempo 
+# cLoki Uptempo 
 
-**cLoki UpTempo** offers **experimental** support for the Grafana Tempo API providing span ingestion and querying
+**cLoki Uptempo** offers **experimental** support for the Grafana Tempo API providing span ingestion and querying
 
 Within cLoki, Tempo Spans/Traces are stored as tagged Logs and are accessible from both **LogQL** and **Tempo** APIs 
 
