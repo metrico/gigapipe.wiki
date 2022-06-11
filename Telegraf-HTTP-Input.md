@@ -1,11 +1,11 @@
 <img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
 
-**cloki** features basic supports for ingesting bulk metrics from Telegraf HTTP output plugin:
+**qryn** features basic supports for ingesting bulk metrics from Telegraf HTTP output plugin:
 
 #### Telegraf Configuration
 ```
 [[outputs.http]]
-  url = "http://cloki:3100/telegraf"
+  url = "http://qryn:3100/telegraf"
   data_format = "json"
   method = "POST"
 ```
@@ -13,7 +13,7 @@
 #### Query Metrics
 Logs and Metrics are stored in different columns within the same table. 
 
-The `unwrap_value ` can be used to access cloki stored metrics and automatically uses fingerprints in the response:
+The `unwrap_value ` can be used to access qryn stored metrics and automatically uses fingerprints in the response:
 ```
 sum(rate({cpu="cpu0"} | unwrap_value [60s])) by (cpu)
 ```
