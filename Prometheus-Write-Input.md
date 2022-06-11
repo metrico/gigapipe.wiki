@@ -2,7 +2,7 @@
 
 # Prometheus Remote Write
 
-**cLoki** implements experimental support for the Prometheus Remote Write API _(Protobuf WriteRequest format)_
+**qryn** implements experimental support for the Prometheus Remote Write API _(Protobuf WriteRequest format)_
 
 ### API Endpoints
 - [x] `api/v1/prom/remote/write`
@@ -25,10 +25,10 @@ Store data from Prometheus instances using the [remote_write API](https://promet
 ```
 # Remote write configuration
 remote_write:
-  - url: "http://cloki:3100/api/v1/write"
+  - url: "http://qryn:3100/api/v1/write"
 ```
 
 #### Read
-Stored Metrics can be accessed using the cloki _(unwrap_value)_ function. PromQL support is in our roadmap.
+Stored Metrics can be accessed using the qryn _(unwrap_value)_ function. PromQL support is in our roadmap.
 
 ![image](https://user-images.githubusercontent.com/1423657/150602556-2306aebc-3d5c-4226-af85-ed3614798222.png)
