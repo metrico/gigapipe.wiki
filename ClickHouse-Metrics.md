@@ -2,15 +2,15 @@
 
 ## ClickHouse Metrics (CliQL)
 
-cLoki provides a simplified query model for generating metrics and tags dynamically out of clickhouse tables.
+qryn provides a simplified query model for generating metrics and tags dynamically out of clickhouse tables.
 
 This approach requires no preparation and poses no discrimination as of how data is inserted into clickhouse.
 
-Grafana handles cLoki endpoints as native loki datasources, so no additional plugins are required either.
+Grafana handles qryn endpoints as native loki datasources, so no additional plugins are required either.
 
 
 ###### Query Options
-The `clickhouse` cLoki macro accepts the following parameters:
+The `clickhouse` qryn macro accepts the following parameters:
 
 
 | parameter  | description  |
@@ -39,7 +39,7 @@ clickhouse({
 </pre>
 
 ##### Clickhouse Query
-The cloki subset query is translated into a native clickhouse query using the relative parameters and time boundaries.
+The qryn subset query is translated into a native clickhouse query using the relative parameters and time boundaries.
 
 <pre>
 SELECT <b>source_ip</b>, groupArray((t, c)) AS groupArr 
@@ -54,7 +54,7 @@ GROUP BY source_ip ORDER BY source_ip
 
 The results are formatted emulating the loki matrix format for tagged timeseries:
 
-![cloki](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
+![qryn](https://user-images.githubusercontent.com/1423657/104443022-26d6d180-5596-11eb-907a-9925a43e9a32.png)
 
 ##### Single Point Query
 
@@ -90,7 +90,7 @@ Convert columns to tagged timeseries using the emulated loki 2.0 query format
 
 
 ### Alerting
-cLoki supports Alert Manager and Grafana Alerting APIs for transpiled `clickhouse` queries
+qryn supports Alert Manager and Grafana Alerting APIs for transpiled `clickhouse` queries
 
 ![image](https://user-images.githubusercontent.com/1423657/147671576-d4a21814-e2bf-46a6-bfb3-99489d92658c.png)
 
