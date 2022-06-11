@@ -1,7 +1,7 @@
 # Clickhouse Proxy w/ Cache
-When using cLoki with many users and dashboards, you might want to protect against the dogpile effect by caching and distributing queries or distribute your queries and inserts across multiple nodes.
+When using qryn with many users and dashboards, you might want to protect against the dogpile effect by caching and distributing queries or distribute your queries and inserts across multiple nodes.
 
-:star: chproxy provides a fast, transparent caching proxy for cLoki in front of a clickhouse server or server cluster.
+:star: chproxy provides a fast, transparent caching proxy for qryn in front of a clickhouse server or server cluster.
 
 ### Installation
 ```bash
@@ -65,6 +65,6 @@ systemctl start chproxy
 ```
 
 
-### cLoki Configuration
-- Reconfigure your `cloki` instance to use the proxy port (`8124`) instead of the native clickhouse port (`8123`)
-- Restart your `cloki` service
+### qryn configuration
+- Reconfigure your `qryn` instance to use the proxy port (`8124`) instead of the native clickhouse port (`8123`)
+- Restart your `qryn` service
