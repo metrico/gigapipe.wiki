@@ -3,7 +3,7 @@
 # LogQL: Log Query Language
 
 [LogQL](https://grafana.com/docs/loki/latest/logql/) is a PromQL-inspired query language implemented by Loki.
-cLoki implementes a growing range of compatible features based on clickhouse queries
+qryn implementes a growing range of compatible features based on clickhouse queries
 
 There are two types of LogQL queries:
 
@@ -143,7 +143,7 @@ Like PromQL, LogQL supports a subset of built-in aggregation operators that can 
 * `max`: Select maximum over labels
 * `avg`: Calculate the average over labels
 
-Note any [clickhouse aggregate function](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/reference/) can be used within cLoki.
+Note any [clickhouse aggregate function](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/reference/) can be used within qryn.
 
 The aggregation operators can either be used to aggregate over all label values or a set of distinct label values by including a without or a by clause:
 
