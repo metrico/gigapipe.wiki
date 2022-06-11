@@ -1,7 +1,7 @@
 <img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
 
-# cLoki Inputs
-cLoki supports any Loki Agent using _HTTP/JSON or Protobuf_ inserts through its PUSH API.
+# Input Formats
+qryn supports any Loki Agent using _HTTP/JSON or Protobuf_ inserts through its PUSH API.
 
 ![ezgif com-gif-maker (31)](https://user-images.githubusercontent.com/1423657/143876342-85531041-aca5-4892-a218-e8775674867d.gif)
 
@@ -22,7 +22,7 @@ The following clients are natively supported:
 ----------
 
 ## paStash
-The paStash Agent can be used to easily ship logs to [cLoki](https://github.com/lmangani/cloki/) from a variety of inputs
+The paStash Agent can be used to easily ship logs to [qryn](https://github.com/metrico/qryn/) from a variety of inputs
 
 #### Setup
 Install paStash next-gen and the Loki output plugin globally using npm:
@@ -114,7 +114,7 @@ pastash:
       - /var/log:/var/log:ro
 ```
 
-Sending docker logs to cLoki is as simple as configuring a logging driver:
+Sending docker logs to qryn is as simple as configuring a logging driver:
 ```
 version: "3.4"
 
@@ -158,7 +158,7 @@ loki:
               job: varlogs
               __path__: /var/log/*log
     clients:
-      - url: http://cloki.host:3100/loki/api/v1/push
+      - url: http://qryn.host:3100/loki/api/v1/push
         basic_auth:
           username: <User>
           password: <Password>
