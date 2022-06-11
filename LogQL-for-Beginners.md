@@ -7,7 +7,7 @@
 
 The main purpose of the Log Query Language is to allow a user to easily reach the data, and only the data that matters to them.
 
-cLoki allows many forms of data such as logs, values, strings etc, to be streamed into the Clickhouse database. Each type of stream is inserted with labels (or tags) by which we can filter the exact data stream we want to have returned to us to analyze and visualize data. This may be through Grafana or other solutions.
+qryn allows many forms of data such as logs, values, strings etc, to be streamed into the Clickhouse database. Each type of stream is inserted with labels (or tags) by which we can filter the exact data stream we want to have returned to us to analyze and visualize data. This may be through Grafana or other solutions.
 
 There are two types of LogQL queries:
 
@@ -51,7 +51,7 @@ Return all log lines for the job systemd-journal and the unit cron.service
 
 Show all log lines for 2 jobs with different names
 
-```{job=~"cloki/systemd-journal|systemd-journal"}```
+```{job=~"qryn/systemd-journal|systemd-journal"}```
 
 -------
 
@@ -96,9 +96,9 @@ Return lines including the text "error" but not including "info"
 
 -------
 
-Return lines including the text "Invalid user" and including ("default" or "cloki") using regex
+Return lines including the text "Invalid user" and including ("default" or "qryn") using regex
 
-```{job="systemd-journal"} |~ "Invalid user (default|cloki)"```
+```{job="systemd-journal"} |~ "Invalid user (default|qryn)"```
 
 -------
 
@@ -193,19 +193,19 @@ Group a single log stream by unit
 
 Group multiple log streams by job
 
-```sum(count_over_time({job=~"cloki/systemd-journal|systemd-journal"}[1m])) by (job)```
+```sum(count_over_time({job=~"qryn/systemd-journal|systemd-journal"}[1m])) by (job)```
 
 -------
 
 Group multiple log streams and specific unit by job
 
-```sum(count_over_time({job=~"cloki/systemd-journal|systemd-journal", unit="cron.service"}[1m])) by (job)```
+```sum(count_over_time({job=~"qryn/systemd-journal|systemd-journal", unit="cron.service"}[1m])) by (job)```
 
 -------
 
 Group multiple log streams by job and unit
 
-```sum(count_over_time({job=~"cloki/systemd-journal|systemd-journal"}[1m])) by (job,unit)```
+```sum(count_over_time({job=~"qryn/systemd-journal|systemd-journal"}[1m])) by (job,unit)```
 
 -------
 
@@ -258,4 +258,4 @@ Return only values below 30% or above 80%
 
 ## Custom Functions
 
-Anything missing? cLoki/LogQL can be extended using [custom plugins](https://github.com/lmangani/cLoki/wiki/LogQL-Plugins)
+Anything missing? qryn/LogQL can be extended using [custom plugins](https://github.com/metrico/qryn/wiki/LogQL-Plugins)
