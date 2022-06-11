@@ -1,14 +1,14 @@
 <img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
 
-# cLoki Uptempo 
+# Uptrace
 
-**cLoki Uptempo** offers **experimental** support for the Grafana Tempo API providing span ingestion and querying
+**qryn** offers **experimental** support for the Grafana Tempo API providing span ingestion and querying
 
-Within cLoki, Tempo Spans/Traces are stored as tagged Logs and are accessible from both **LogQL** and **Tempo** APIs 
+Within qryn, Tempo Spans/Traces are stored as tagged Logs and are accessible from both **LogQL** and **Tempo** APIs 
 
 
 ### Send Spans
-cLoki implements a basic [Zipkin](https://zipkin.io/) receiver json/http API endpoint to ingest tracing data.
+qryn implements a basic [Zipkin](https://zipkin.io/) receiver json/http API endpoint to ingest tracing data.
 
 For advanced usecases, please ingest using the [uptrace](https://uptrace.dev) API integration.
 
@@ -61,7 +61,7 @@ curl -X POST http://localhost:3100/tempo/api/push  -H 'Content-Type: application
 # ClickHouse Tracing
 
 ClickHouse creates trace spans for each query and some of the query execution stages, such as query planning or distributed queries.
-Using MVs the internal spans can be translated to ZipkinV2 JSON and sent to an OTLP collector such as cloki, jaeger or prometheus.
+Using MVs the internal spans can be translated to ZipkinV2 JSON and sent to an OTLP collector such as qryn, jaeger or prometheus.
 
 <img src="https://clickhouse.com/images/logo-clickhouse.svg" />
 
@@ -71,7 +71,7 @@ Using MVs the internal spans can be translated to ZipkinV2 JSON and sent to an O
 
 ### Create Materialized View
 
-The following MV will push traces to the cloki /tempo API using the ClickHouse **URL engine**
+The following MV will push traces to the qryn /tempo API using the ClickHouse **URL engine**
 ```
 CREATE MATERIALIZED VIEW default.zipkin_spans
 ENGINE = URL('http://127.0.0.1:3100/tempo/api/push', 'JSONEachRow')
@@ -124,13 +124,13 @@ The following type events will be pushed:
 
 #### Derived Fields Setup
 
-To setup a cloki datasource to interact between Tempo and cLoki search please modify the datasource in Grafana and add the below derived field settings:
+To setup a qryn datasource to interact between Tempo and qryn search please modify the datasource in Grafana and add the below derived field settings:
 
 ![Derived Field Settings](https://user-images.githubusercontent.com/5729042/148595629-1ee692ae-ea6c-439c-acbf-9b76fdbbe901.png)
 
 #### See it in action
 
-Your traces should now be appearing in Grafana as well as cLoki using the `{type="tempo"}` tag
+Your traces should now be appearing in Grafana as well as qryn using the `{type="tempo"}` tag
 
 ![image](https://user-images.githubusercontent.com/1423657/148110064-5fb0da1c-2e0c-45e7-815c-cebabf0c6e84.png)
 
