@@ -1,8 +1,8 @@
 <img src='https://user-images.githubusercontent.com/1423657/147935343-598c7dfd-1412-4bad-9ac6-636994810443.png' style="margin-left:-10px" width=220><br>
 
-# CLOKI HTTP API
+# LOGQL HTTP API
 
-cLoki API Functions are loosely implemented as documented by the Loki API reference.
+qryn API Functions are loosely implemented as documented by the LogQL 2.0 API reference.
 
 #### LogQL
 * [x] [/loki/api/v1/push](#lokiapiv1push)
