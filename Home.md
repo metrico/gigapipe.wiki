@@ -33,6 +33,9 @@
 * [ qryn w/ K8s ](https://github.com/metrico/cloki-k8s)
 * [ qryn Canary ](https://github.com/metrico/cloki-docker-canary)
 
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=metrico/qryn&type=Timeline)](https://star-history.com/#metrico/qryn&Timeline)
 
 ### Developers: Join us!
 Are you a Go/NodeJS developer with a passion for ClickHouse and LogQL/MetricsQL/PromQL? [Join us, we're hiring!](mailto:info@qxip.net)
