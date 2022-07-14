@@ -1,4 +1,5 @@
 Replication of tables for qryn can be done via manual execution of maintenance scripts described in https://github.com/metrico/qryn/blob/master/lib/db/maintain/scripts.js .
+
 The only thing you need is to change the table engines to Replicated* ones.
 ## Replication scripts example
 **Note!**  `{{DB}}` should be replaced by the name of your database.
