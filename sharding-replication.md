@@ -1,4 +1,4 @@
-## qryn Sharding + Replication
+## qryn: clickhouse sharding + replication
 
 [Notes](https://github.com/metrico/qryn/issues/172#issuecomment-1200694771) kindly contributed by @coelho
 
