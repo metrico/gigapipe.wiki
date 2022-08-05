@@ -2,10 +2,10 @@
 
 [Notes](https://github.com/metrico/qryn/issues/172#issuecomment-1200694771) kindly contributed by @coelho
 
-##### Adjust retention for your desired results. This example sets it to 10 years!
+##### Adjust retention for your desired results. This example sets it to 30 days!
 
 ```sql
-// NOTE: Make sure you set SAMPLES_DAYS: 3650 & LABELS_DAYS: 3650 to avoid the `ALTER TABLE ...`
+// NOTE: Make sure you set SAMPLES_DAYS: 30 & LABELS_DAYS: 30 to avoid the `ALTER TABLE ...`
 
 // NOTE: You also need to set "distributed_product_mode" to "global" in your profile.
 // https://clickhouse.com/docs/en/operations/settings/settings-profiles/
@@ -90,7 +90,7 @@ CREATE TABLE qryn.time_series_ (
 )
 ENGINE = ReplicatedReplacingMergeTree('/clickhouse/{installation}/{cluster}/tables/{shard}/{uuid}', '{replica}', date) 
 PARTITION BY date 
-ORDER BY fingerprint TTL date + toIntervalDay(3650) 
+ORDER BY fingerprint TTL date + toIntervalDay(30) 
 SETTINGS index_granularity = 8192, ttl_only_drop_parts = 1, merge_with_ttl_timeout = 3600;
 
 CREATE TABLE qryn.time_series (
@@ -150,8 +150,8 @@ ENGINE = Distributed('{cluster}', 'qryn', 'ver_', k);
 ////
 
 INSERT INTO qryn.settings (`fingerprint`, `type`, `name`, `value`, `inserted_at`) 
-VALUES (990984054, 'rotate', 'v3_samples_days', '3650', '2022-07-31 05:53:52.000000000')
-, (4103757074, 'rotate', 'v3_time_series_days', '3650', '2022-07-31 05:53:54.000000000')
+VALUES (990984054, 'rotate', 'v3_samples_days', '30', '2022-07-31 05:53:52.000000000')
+, (4103757074, 'rotate', 'v3_time_series_days', '30', '2022-07-31 05:53:54.000000000')
 , (14553193486094442270, 'update', 'v3_1', '1659246830', '2022-07-31 05:53:50.000000000');
 
 ////
