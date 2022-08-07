@@ -32,3 +32,5 @@ remote_write:
 Stored Metrics can be accessed using the qryn _(unwrap_value)_ function. PromQL support is in our roadmap.
 
 ![image](https://user-images.githubusercontent.com/1423657/150602556-2306aebc-3d5c-4226-af85-ed3614798222.png)
+
+Examples: [LogQL Range Aggregations](https://grafana.com/blog/2021/01/11/how-to-use-logql-range-aggregations-in-loki/)
