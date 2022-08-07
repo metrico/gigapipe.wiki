@@ -19,9 +19,9 @@ Use the [promremote](https://github.com/m3dbx/prometheus_remote_client_golang) c
 promremote -t=__name__:foo_bar -t=biz:baz -d=now,1415.92
 ```
 
-### Usage
+## Usage
 
-#### Write
+### Write
 Store data from Prometheus instances using the [remote_write API](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations)
 
 ```
@@ -30,15 +30,20 @@ remote_write:
   - url: "http://qryn:3100/api/v1/write"
 ```
 
-#### Read
+### Read
 Stored Metrics can be accessed using the qryn _(unwrap_value)_ function. _(PromQL support is in our roadmap)_
 
-##### Unwrap Expression.
+##### Unwrap Expressions
 ```
-rate({label1="val1"}|unwrap int_valued_label [1s]) by (another_label)
+rate({label1="val1"}| unwrap int_valued_label [1s]) by (another_label)
 ```
 
-###### Supported functions
+1) `{label1="val1"}`: Fetch all log lines matching label filters.
+2) `<expr> | unwrap int_valued_label`: Use the extracted label int_valued_label as sample values instead of log lines for the subsequent range aggregation.
+3) `rate(<expr> [1s])`: Calculates the number of entries per second. 
+4) `by (another_label)`: will group the resulting series by the selected label(s).
+
+##### Supported Unwrap functions
 
 - `rate(unwrapped-range)`: calculates per second rate of all values in the specified interval.
 - `sum_over_time(unwrapped-range)`: the sum of all values in the specified interval.
