@@ -29,7 +29,11 @@ remote_write:
 ```
 
 #### Read
-Stored Metrics can be accessed using the qryn _(unwrap_value)_ function. PromQL support is in our roadmap.
+Stored Metrics can be accessed using the qryn _(unwrap_value)_ function. _(PromQL support is in our roadmap)_
+
+```
+sum(rate({type="clickhouse"}[5m])) by (call)
+```
 
 ![image](https://user-images.githubusercontent.com/1423657/150602556-2306aebc-3d5c-4226-af85-ed3614798222.png)
 
