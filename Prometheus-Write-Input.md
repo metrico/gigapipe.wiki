@@ -8,7 +8,9 @@
 - [x] `api/v1/prom/remote/write`
 - [x] `api/prom/remote/write` _(alias)_
 
+<!--
 ![image](https://user-images.githubusercontent.com/1423657/150554482-988b5ccf-225c-4919-bc31-6fa18bef6f53.png)
+--> 
 
 ### Testing
 
