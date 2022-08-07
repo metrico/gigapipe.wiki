@@ -38,10 +38,14 @@ Stored Metrics can be accessed using the qryn _(unwrap_value)_ function. _(PromQ
 rate({label1="val1"}| unwrap int_valued_label [1s]) by (another_label)
 ```
 
-1) `{label1="val1"}`: Fetch all log lines matching label filters.
-2) `<expr> | unwrap int_valued_label`: Use the extracted label int_valued_label as sample values instead of log lines for the subsequent range aggregation.
-3) `rate(<expr> [1s])`: Calculates the number of entries per second. 
-4) `by (another_label)`: will group the resulting series by the selected label(s).
+1) `{label1="val1"}`
+  Fetch all log lines matching label filters.
+2) `<expr> | unwrap int_valued_label`
+  Use the extracted label int_valued_label as sample values instead of log lines for the subsequent range aggregation.
+3) `rate(<expr> [1s])`
+  Calculates the number of entries per second. 
+4) `by (another_label)`
+  Groups the resulting series by the selected label(s).
 
 ##### Supported Unwrap functions
 
