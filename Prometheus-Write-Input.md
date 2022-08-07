@@ -33,9 +33,26 @@ remote_write:
 #### Read
 Stored Metrics can be accessed using the qryn _(unwrap_value)_ function. _(PromQL support is in our roadmap)_
 
+##### Unwrap Expression.
 ```
-sum(rate({type="clickhouse"}[5m])) by (call)
+rate({label1="val1"}|unwrap int_valued_label [1s]) by (another_label)
 ```
+
+###### Supported functions
+
+- `rate(unwrapped-range)`: calculates per second rate of all values in the specified interval.
+- `sum_over_time(unwrapped-range)`: the sum of all values in the specified interval.
+- `avg_over_time(unwrapped-range)`: the average value of all points in the specified interval.
+- `max_over_time(unwrapped-range)`: the maximum value of all points in the specified interval.
+- `min_over_time(unwrapped-range)`: the minimum value of all points in the specified interval
+- `first_over_time(unwrapped-range)`: the first value of all points in the specified interval
+- `last_over_time(unwrapped-range)`: the last value of all points in the specified interval
+- [Aggregation operators](https://github.com/lmangani/cLoki/wiki/LogQL-Supported-Queries#aggregation-operators) over unwrapped expressions are supported.
+
+##### NOTES:
+
+In Grafana queries, use $__interval for unwrap, ie: unwrap data [$__interval]
+
 
 ![image](https://user-images.githubusercontent.com/1423657/150602556-2306aebc-3d5c-4226-af85-ed3614798222.png)
 
