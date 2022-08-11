@@ -4,7 +4,7 @@
 ![CodeQL](https://github.com/metrico/qryn/workflows/CodeQL/badge.svg)
 
 # qryn 
-###### _(pronounced querying)_
+###### _(/ˈkwɪr..ɪŋ/, pronounced querying)_
 
 ### LogQL for ClickHouse
 
