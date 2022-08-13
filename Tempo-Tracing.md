@@ -10,8 +10,6 @@ Within qryn, Tempo Spans/Traces are stored as tagged Logs and are accessible fro
 ### Send Spans
 qryn implements a basic [Zipkin](https://zipkin.io/) receiver json/http API endpoint to ingest tracing data.
 
-For advanced usecases, please ingest using the [uptrace](https://uptrace.dev) API integration.
-
 #### Send Spans using [opentelemetry-js](https://github.com/open-telemetry/opentelemetry-js)
 
 - [zipkin sender](https://github.com/open-telemetry/opentelemetry-js/blob/main/examples/tracer-web/examples/zipkin/index.js)
