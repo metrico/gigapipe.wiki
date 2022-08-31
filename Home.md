@@ -3,17 +3,17 @@
 [![Codefresh build status]( https://g.codefresh.io/api/badges/pipeline/lmangani/lmangani%2FcLoki%2FcLoki?branch=master&key=eyJhbGciOiJIUzI1NiJ9.NTkxMzIxNGZlNjQxOWIwMDA2OWY1ZjU4.s1Y7vvE73ZWAIGYb4YCkATleW61RZ8sKypOc8Vae1c0&type=cf-1)]( https://g.codefresh.io/pipelines/cLoki/builds?repoOwner=lmangani&repoName=cLoki&serviceName=lmangani%2FcLoki&filter=trigger:build~Build;branch:master;pipeline:5cdf4a833a13130275ac87a8~cLoki)
 ![CodeQL](https://github.com/metrico/qryn/workflows/CodeQL/badge.svg)
 
-# qryn 
+# [qryn](https://qryn.dev)
 ###### _(/ˈkwɪr..ɪŋ/, pronounced querying)_
-
-### LogQL for ClickHouse
 
 **qryn** is a flexible [Loki](https://github.com/grafana/loki), [Tempo](https://github.com/grafana/tempo) and Prometheus compatible **LogQL API** built on top of [ClickHouse](https://clickhouse.yandex/)<br/>
 - Built in [Explore UI](https://github.com/metrico/cloki-view) and [LogQL CLI](https://github.com/lmangani/vLogQL) for querying data
 - Native support [Grafana](http://docs.grafana.org/features/explore/) and any [LogQL](https://grafana.com/docs/loki/latest/logql/) clients for [querying](https://github.com/lmangani/qryn/wiki/LogQL-for-Beginners), [processing](https://github.com/lmangani/qryn/wiki/LogQL-Supported-Queries), [ingesting](https://github.com/lmangani/qryn/wiki/Inserting-Logs-to-cLoki), [tracing](https://github.com/lmangani/qryn/wiki/Tempo-Tracing) and [alerting](https://github.com/lmangani/qryn/wiki/Ruler---Alerts)
 
+## [Documentation](https://qryn.dev)
+Looking for documentation and examples? Proceed to [qryn.dev](https://qryn.dev)
 
-### Documentation
+### Wiki Documentation
 
 * [ Installation & Usage ](https://github.com/lmangani/qryn/wiki/Installation-&-Usage)
 * [ Inserting Logs ](https://github.com/lmangani/qryn/wiki/Inserting-Logs-to-cLoki)
