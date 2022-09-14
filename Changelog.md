@@ -14,7 +14,7 @@
 #### What's changed
 
 * Added deterministic labels to keep fingerprints from 'duplicating'
-* cloki-view updated see here for details: [CLoki View](https://github.com/metrico/cloki-view)
+* cloki-view updated see here for details: [qryn-view](https://github.com/metrico/cloki-view)
 * Moved testing units to subrepo
 
 ### v2.0.1
