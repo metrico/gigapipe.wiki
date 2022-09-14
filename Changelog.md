@@ -1,3 +1,14 @@
+### v2.1.24
+
+#### What's changed
+
+* Dedicated tables for traces
+* Improved Tempo API with full feature coverage
+* Implemented additional health APIs for Influx clients
+* Implemented Prometheus subset emulation (promql to logql)
+* Fastify 4.x migration for backend
+* Extended CI coverage
+
 ### v2.0.17
 
 #### What's changed
