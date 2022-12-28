@@ -1,6 +1,34 @@
-### v2.1.24
+### v2.1.59
 
 #### What's changed
+
+* Improvements to Global Compression
+* Added days (d) and weeks (w) as valid intervals inside Logql Range Queries
+* Improvements to Elastic Ingestion
+
+### v2.1.58
+
+#### What's changed
+
+* Added Plugin Structure to use Custom formats
+* Improvements to Tempo and Content-Type Headers (Thanks go to @cluas for contributing)
+* Changed default fingerprint to XXHash64
+* Added OTLP ingester
+* Added ability to receive CSV output from query_range queries
+* Added Elastic JSON ingestion
+* Added support for Empty line filter (e.g. ```|= ""``` ) 
+* Improvements to Line Filters
+* Added Newrelic Log Ingestion Handler
+* Added Prometheus Routes for compatibility with other Prometheus clients
+* Improved Prometheus Querying
+* Storage Policy improvements (Thanks go to @mikhno-s for contributing)
+* Added Global gzip compression handlers
+
+***
+
+### Past Releases
+
+### v2.1.24
 
 * Dedicated tables for traces
 * Improved Tempo API with full feature coverage
@@ -11,15 +39,11 @@
 
 ### v2.0.17
 
-#### What's changed
-
 * Added deterministic labels to keep fingerprints from 'duplicating'
 * cloki-view updated see here for details: [qryn-view](https://github.com/metrico/cloki-view)
 * Moved testing units to subrepo
 
 ### v2.0.1
-
-#### What's changed
 
 * Changed Timestamps from milliseconds to nanoseconds across all tables and ingestion points.
 
@@ -27,23 +51,16 @@
 
 ### v1.3.27
 
-#### What's changed
-
 * Removed Vulnerabilities across Dependencies for a clean installation
 * Updated Samples Tables across Version (new default)
 * Additional Security fixes
 
 ### v1.3.24
 
-#### What's changed
 * Protobuf Inserts Issue [#104](https://github.com/lmangani/cLoki/issues/104) resolved
 * Added Structure to allow using [cloki-view](https://github.com/metrico/cloki-view) by simply adding distribution folder
 * Added Logging Library for LOG_LEVEL settings (debug, info, trace, warn, error, fatal) see [here](https://github.com/pinojs/pino)
 * Added optional xxhash64 function for Fingerprinting to avoid collisions (Issue [#113](https://github.com/lmangani/cLoki/issues/113))
-
-***
-
-### Past Releases
 
 ### v1.3.13
 
