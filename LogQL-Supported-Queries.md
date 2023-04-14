@@ -61,8 +61,8 @@ NOTE! `label !~ ".+"` shows nothing instead of all the logs without `label`. All
 * [x] stddev: Calculate the population standard deviation over labels
 * [x] stdvar: Calculate the population standard variance over labels
 * [x] count: Count number of elements in the vector
-* [ ] bottomk: Select smallest k elements by sample value
-* [ ] topk: Select largest k elements by sample value
+* [x] bottomk: Select smallest k elements by sample value
+* [x] topk: Select largest k elements by sample value
 
 ## Unwrap Expression. 
 
