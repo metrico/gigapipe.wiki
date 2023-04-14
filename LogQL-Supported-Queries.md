@@ -81,6 +81,13 @@ Supported functions
 NOTES:
 - In Grafana queries, use `$__interval` for unwrap, ie:  `unwrap data [$__interval]`
 
+## Label Format Expression
+
+`{label1="val1"} | label_format label2=label1`
+
+* [ ] label replace queries: Replace label name with a custom name
+* [ ] label drop queries: Drop labels from log lines
+
 ## Line Format Expression _([handlebars](https://assemble.io/helpers/helpers-math.html))_
 
 * Filter specific JSON field and only display that:
