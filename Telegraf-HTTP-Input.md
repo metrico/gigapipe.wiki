@@ -5,7 +5,7 @@
 #### Telegraf Configuration
 ```
 [[outputs.http]]
-  url = "http://qryn:3100/telegraf"
+  url = "http://qryn:3100/influx"
   data_format = "json"
   method = "POST"
 ```
