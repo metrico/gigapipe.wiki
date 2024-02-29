@@ -1,7 +1,7 @@
 <img src='https://user-images.githubusercontent.com/1423657/218816262-e0e8d7ad-44d0-4a7d-9497-0d383ed78b83.png' style="margin-left:-10px" width=220>
 
 # [qryn](https://qryn.dev)
-###### _(/ˈkwɪr..ɪŋ/, pronounced querying)_
+> _(/ˈkwɪr..ɪŋ/, pronounced querying)_
 
 **qryn** is a polyglot Loki, Prometheus, Tempo and Pyroscope compatible **stack** built on top of [ClickHouse](https://clickhouse.yandex/)<br/>
 - Built in [Explore UI](https://github.com/metrico/cloki-view) and [LogQL CLI](https://github.com/lmangani/vLogQL) for querying data
