@@ -6,7 +6,7 @@ qryn v1.3.1+ implements an [Alertmanager](https://prometheus.io/docs/alerting/la
 The ruler API uses the concept of a "namespace" when creating rule groups. This is a stand-in for the name of the rule file in Prometheus. Rule groups must be named uniquely within a namespace.
 
 ## Requirements
-A master [Alertmanager](https://github.com/metrico/qryn-oss-demo/blob/main/docker-compose.yml#L126) instance is required to operate using qryn for executions
+A master [Alertmanager](https://github.com/metrico/qryn-oss-demo/blob/main/docker-compose.yml#L126) instance is required to operate using qryn for executions. In qryn set the  `ALERTMAN_URL` to point at your master Alertmanager instance, ie: _http://my.alert.manager.instance:port_ 
 
 ## API Endpoints
 The following endpoints are exposed by the qryn ruler:
