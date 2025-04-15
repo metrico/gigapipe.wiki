@@ -1,44 +1,32 @@
-<img src='https://user-images.githubusercontent.com/1423657/218816262-e0e8d7ad-44d0-4a7d-9497-0d383ed78b83.png' style="margin-left:-10px" width=220>
+<a href="https://gigapipe.com" target="_blank">
+<img src='https://github.com/user-attachments/assets/fc8c7ca9-7a18-403d-b2a6-17899a534d33' style="margin-left:-10px;width:200px;" width=200/>
+</a>
 
-# [qryn](https://qryn.dev)
-> _(/ˈkwɪr..ɪŋ/, pronounced querying)_
+# <img src='https://avatars.githubusercontent.com/u/76224143?s=400&u=4e207cf756a7146392f9f04c6beb3940a417369d&v=4' style="margin-left:-10px" width=28 /> [Gigapipe: All-In-One Polyglot Observability](https://gigapipe.com)
 
-**qryn** is a polyglot Loki, Prometheus, Tempo and Pyroscope compatible **stack** built on top of [ClickHouse](https://clickhouse.yandex/)<br/>
-- Built in [Explore UI](https://github.com/metrico/cloki-view) and [LogQL CLI](https://github.com/lmangani/vLogQL) for querying data
-- Native support [Grafana](http://docs.grafana.org/features/explore/) and any compatible clients for [querying](https://github.com/lmangani/qryn/wiki/LogQL-for-Beginners), [processing](https://github.com/lmangani/qryn/wiki/LogQL-Supported-Queries), [ingesting](https://github.com/lmangani/qryn/wiki/Inserting-Logs-to-cLoki), [tracing](https://github.com/lmangani/qryn/wiki/Tempo-Tracing) and [alerting](https://github.com/lmangani/qryn/wiki/Ruler---Alerts)
+> _(formerly known as qryn)_
 
-## [Documentation](https://qryn.dev)
-Looking for documentation and examples? Proceed to [qryn.dev](https://qryn.dev)
+:rocket: Gigapipe is a _lighweight, multi-standard, polyglot **observability** stack for **Logs, Metrics**, **Traces** and **Profiling**_<br/>
 
-### Wiki Documentation
+* **Polyglot**: All-in-one, drop-in compatible with **Loki**, **Prometheus**, **Tempo**, **Pyroscope** 
+* **Lightweight**: Powered by **Bun** - the fast, all-in-one JavaScript runtime + ClickHouse **OLAP** Engine
+* **Familiar**: Use stable & popular **LogQL**, **PromQL**, **TempoQL** languages to _query and visualize data_
+* **Voracious**: Ingest using **OpenTelemetry, Loki, Prometheus, Tempo, Influx, Datadog, Elastic** _+ more_
+* **Versatile**: Explore data with qryn's **built-in Explorer** and CLI or native **Grafana** datasource compatibility
+* **Secure**: Retain total control of data, using **ClickHouse**, **DuckDB** or **InfluxDB** IOx with **S3** object storage
+* **Independent**: Open source, community powered, anti lock-in alternative to vendor controlled stacks
 
-* [ Installation & Usage ](https://github.com/lmangani/qryn/wiki/Installation-&-Usage)
-* [ Inserting Logs ](https://github.com/lmangani/qryn/wiki/Inserting-Logs-to-cLoki)
-* [ Inserting Tracing Spans ](https://github.com/lmangani/qryn/wiki/Tempo-Tracing)
-* [ Supported Queries ](https://github.com/lmangani/qryn/wiki/LogQL-Supported-Queries)
-* [ Alerting Rules ](https://github.com/lmangani/qryn/wiki/Ruler---Alerts)
-* [ Release Changelog ](https://github.com/lmangani/qryn/wiki/Changelog)
+<br>
 
-### Advanced Topics
-* [ Clickhouse Schema ](https://github.com/lmangani/qryn/wiki/ClickHouse-Schema)
-* [ Clickhouse Table Queries ](https://github.com/lmangani/qryn/wiki/ClickHouse-Metrics)
-* [ Telegraf Input ](https://github.com/lmangani/qryn/wiki/Telegraf-HTTP-Input)
-* [ Plugins ](https://github.com/lmangani/qryn/wiki/LogQL-Plugins)
+## [Documentation](https://gigapipe.com/docs/oss.html)
+Looking for documentation and examples? Proceed to [gigapipe.com](https://gigapipe.com/docs/oss.html)
 
-### Examples
-* [ qryn w/ S3/MINIO](https://github.com/metrico/cloki-docker-s3)
-* [ qryn w/ K8s ](https://github.com/metrico/cloki-k8s)
-* [ qryn Canary ](https://github.com/metrico/cloki-docker-canary)
-
-## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=metrico/qryn&type=Timeline)](https://star-history.com/#metrico/qryn&Timeline)
 
-### Developers: Join us!
-Are you a Go/NodeJS developer with a passion for ClickHouse and LogQL/TempoQL/PromQL? [Join us, we're hiring!](mailto:info@qxip.net)
-
 ### Acknowledgements
-* qryn is not affiliated or endorsed by Grafana Labs or ClickHouse Inc. All rights belong to their respective owners.
-* qryn is a 100% clear-room api implementation and does not fork, use or derivate from Grafana Loki code or concepts.
-* Grafana®, Loki™ and Tempo® are a Trademark of Raintank, Grafana Labs. ClickHouse® is a trademark of ClickHouse Inc. Prometheus is a trademark of The Linux Foundation.
-* qryn was formerly known as cLoki 
+> Gigapipe is a 100% clear-room api implementation and does not fork, use or derivate from Grafana code or design concepts.<br>
+> Gigapipe is not affiliated or endorsed by Grafana Labs or ClickHouse Inc. All rights belong to their respective owners.<br>
+> Grafana®, Loki™ and Tempo® are a Trademark of Raintank, Grafana Labs. ClickHouse® is a trademark of ClickHouse Inc.<br>
+> Prometheus is a trademark of The Linux Foundation.<br>
+
